@@ -80,6 +80,10 @@ Homarr can use Postgres or SQLite, and you need to choose one. Refer to [this se
 >[!NOTE]
 > If you have not disabled Postgres explicitly with this playbook, the database for your existing installation is most likely to be `postgres`.
 
+### Trusting reverse proxies
+
+MASH leaves forwarded client IPs untrusted by default because Homarr shares Docker networks with other services. To use forwarded client IPs, explicitly allowlist your reverse proxy's IP addresses. See the [role's trusted proxy configuration](https://github.com/mother-of-all-self-hosting/ansible-role-homarr/blob/main/docs/configuring-homarr.md#configuring-trusted-reverse-proxies-optional).
+
 ## Usage
 
 After running the command for installation, the Homarr instance becomes available at the URL specified with `homarr_hostname`. With the configuration above, the service is hosted at `https://homarr.example.com`.
