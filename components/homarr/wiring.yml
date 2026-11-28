@@ -40,3 +40,7 @@ homarr_container_additional_networks_auto: |
 
 homarr_container_labels_traefik_enabled: "{{ mash_playbook_traefik_labels_enabled }}"
 homarr_container_labels_traefik_docker_network: "{{ mash_playbook_reverse_proxyable_services_additional_network }}"
+
+# Homarr shares networks with other services.
+# Only explicitly configured proxy peers may supply client IP addresses.
+homarr_environment_variables_homarr_trusted_proxies: []
