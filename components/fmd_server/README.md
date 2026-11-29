@@ -103,7 +103,7 @@ fmd_server_container_labels_traefik_metrics_middleware_basic_auth_users: ""
 
 ## Usage
 
-After running the command for installation, the FMD Server instance becomes available at the URL specified with `fmd_hostname`. With the configuration above, the service is hosted at `https://fmd.example.com`.
+After running the command for installation, the FMD Server instance becomes available at the URL specified with `fmd_server_hostname`. With the configuration above, the service is hosted at `https://fmd.example.com`.
 
 Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-fmd-server/blob/main/docs/configuring-fmd-server.md#usage) on the role's documentation for details about how to set up the client (FMD).
 

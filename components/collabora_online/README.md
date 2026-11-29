@@ -76,7 +76,7 @@ By default, this playbook is configured to automatically integrate the CODE inst
 
 ## Usage
 
-After running the command for installation, the CODE instance becomes available at the URL specified with `collabora_hostname`. With the configuration above, the service is hosted at `https://collabora.example.com`.
+After running the command for installation, the CODE instance becomes available at the URL specified with `collabora_online_hostname`. With the configuration above, the service is hosted at `https://collabora.example.com`.
 
 ## Troubleshooting
 
