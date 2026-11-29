@@ -51,7 +51,7 @@ Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-ro
 
 ## Usage
 
-After running the command for installation, the Docker Registry Proxy instance becomes available at the URL specified with `registry_hostname`. With the configuration above, the service is hosted at `https://registry.example.com`.
+After running the command for installation, the Docker Registry Proxy instance becomes available at the URL specified with `docker_registry_proxy_hostname`. With the configuration above, the service is hosted at `https://registry.example.com`.
 
 ## Related services
 
