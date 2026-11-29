@@ -39,7 +39,7 @@ If you don't have either `just` tool, generate `setup.yml`, `requirements.yml` a
 
 ### Re-run the playbook setup
 
-After updating the Ansible roles, then re-run the [playbook setup](installing.md#2-maintaining-your-setup-in-the-future) and restart all services:
+After updating the Ansible roles, then re-run the [playbook setup](installing.md#things-to-do-next) and restart all services:
 
 ```sh
 just install-all
@@ -59,4 +59,4 @@ For details about upgrading it, refer to the [upgrading MariaDB guide](https://g
 
 ## PostgreSQL major version upgrade
 
-Major version upgrades to the PostgreSQL database also need to be performed manually. Refer to the [upgrading PostgreSQL guide](../components/postgres/README.md#upgrading-postgresql) for details.
+Major version upgrades to the PostgreSQL database also need to be performed manually. Refer to the [upgrading PostgreSQL guide](https://github.com/mother-of-all-self-hosting/ansible-role-postgres/blob/main/docs/configuring-postgres.md#upgrading-postgresql) for details.

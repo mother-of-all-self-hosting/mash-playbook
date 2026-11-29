@@ -60,7 +60,7 @@ prometheus_node_exporter_enabled: true
 
 After running the command for installation, the Prometheus Node Exporter instance becomes available.
 
-To integrate Prometheus Node Exporter with a [Prometheus](../prometheus/README.md) instance, see the [Integrating with Prometheus Node Exporter](../prometheus/README.md#integrating-with-prometheus-node-exporter) section of the documentation.
+To integrate Prometheus Node Exporter with a [Prometheus](../prometheus/README.md) instance, see the [Integrating with Prometheus Node Exporter](https://github.com/mother-of-all-self-hosting/ansible-role-prometheus/blob/main/docs/configuring-prometheus.md#integrating-with-prometheus-node-exporter) section of the Prometheus role's documentation.
 
 ### Expose metrics internally
 

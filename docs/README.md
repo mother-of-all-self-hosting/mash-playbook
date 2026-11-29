@@ -37,7 +37,7 @@ If your server and services experience issues, feel free to come to [our support
 
 - [Maintenance and Troubleshooting](maintenance-and-troubleshooting.md)
 
-- [PostgreSQL maintenance](../components/postgres/README.md#maintenance)
+- [PostgreSQL maintenance](https://github.com/mother-of-all-self-hosting/ansible-role-postgres/blob/main/docs/configuring-postgres.md#maintenance)
 
 - [Upgrading services](maintenance-upgrading-services.md)
 

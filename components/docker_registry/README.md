@@ -16,7 +16,7 @@ See the project's [documentation](https://distribution.github.io/distribution/) 
 For details about configuring the [Ansible role for Distribution Registry](https://github.com/mother-of-all-self-hosting/ansible-role-docker-registry), you can check them via:
 
 - 🌐 [the role's documentation](https://github.com/mother-of-all-self-hosting/ansible-role-docker-registry/blob/main/docs/configuring-distribution-registry.md) online
-- 📁 `roles/galaxy/anki/docs/configuring-distribution-registry.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
+- 📁 `roles/galaxy/docker_registry/docs/configuring-distribution-registry.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
 >[!NOTE]
 > This playbook supports installing a container image registry which is:

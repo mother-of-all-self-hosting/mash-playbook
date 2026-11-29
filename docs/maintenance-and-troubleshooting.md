@@ -27,7 +27,7 @@ See the dedicated [MariaDB Maintenance](https://github.com/mother-of-all-self-ho
 
 ### Postgres
 
-See the dedicated [PostgreSQL Maintenance](../components/postgres/README.md#maintenance) documentation page.
+See the dedicated [PostgreSQL Maintenance](https://github.com/mother-of-all-self-hosting/ansible-role-postgres/blob/main/docs/configuring-postgres.md#maintenance) documentation page.
 
 ## Troubleshooting
 
