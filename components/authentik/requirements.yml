@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-authentik.git
-  version: v2026.8.5-3
+  version: v2026.8.5-5
   name: authentik
