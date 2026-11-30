@@ -8,6 +8,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 nifi_registry_enabled: false
 
+nifi_registry_architecture: "{{ mash_playbook_architecture }}"
+
 nifi_registry_identifier: "{{ mash_playbook_service_identifier_prefix }}nifi-registry"
 
 nifi_registry_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}nifi-registry"
