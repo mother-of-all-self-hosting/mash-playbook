@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-headplane.git
-  version: v0.8.2-2
+  version: v0.8.2-7
   name: headplane
