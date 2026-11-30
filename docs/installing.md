@@ -83,7 +83,7 @@ When this command completes, services won't be running yet.
 
 You can now:
 
-- [Importing an existing Postgres database (from another installation)](../components/postgres/README.md#importing) (optional)
+- [Importing an existing Postgres database (from another installation)](https://github.com/mother-of-all-self-hosting/ansible-role-postgres/blob/main/docs/configuring-postgres.md#importing-database) (optional)
 
 … and then proceed to starting all services:
 
