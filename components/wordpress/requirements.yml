@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-wordpress
-  version: v7.1.5-1
+  version: v7.1.5-6
   name: wordpress
