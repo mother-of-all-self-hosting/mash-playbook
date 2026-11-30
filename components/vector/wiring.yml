@@ -8,7 +8,7 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 vector_enabled: false
 
-vector_arch: "{{ mash_playbook_architecture }}"
+vector_architecture: "{{ mash_playbook_architecture }}"
 
 vector_identifier: "{{ mash_playbook_service_identifier_prefix }}vector"
 
