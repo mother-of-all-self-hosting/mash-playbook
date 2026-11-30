@@ -29,7 +29,7 @@ See the project's [documentation](https://github.com/iib0011/omni-tools/blob/mai
 For details about configuring the [Ansible role for OmniTools](https://github.com/mother-of-all-self-hosting/ansible-role-omnitools), you can check them via:
 
 - 🌐 [the role's documentation](https://github.com/mother-of-all-self-hosting/ansible-role-omnitools/blob/main/docs/configuring-omnitools.md) online
-- 📁 `roles/galaxy/cyberchef/docs/configuring-omnitools.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
+- 📁 `roles/galaxy/omnitools/docs/configuring-omnitools.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
 ## Dependencies
 
