@@ -8,6 +8,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 prowlarr_enabled: false
 
+prowlarr_architecture: "{{ mash_playbook_architecture }}"
+
 prowlarr_identifier: "{{ mash_playbook_service_identifier_prefix }}prowlarr"
 
 prowlarr_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}prowlarr"
