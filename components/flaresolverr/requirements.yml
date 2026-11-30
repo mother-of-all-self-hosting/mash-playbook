@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-flaresolverr.git
-  version: v3.5.2-2
+  version: v3.5.2-6
   name: flaresolverr
