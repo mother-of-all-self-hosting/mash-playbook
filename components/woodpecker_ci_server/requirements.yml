@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-woodpecker-ci-server.git
-  version: v3.21.0-0
+  version: v3.21.0-3
   name: woodpecker_ci_server
