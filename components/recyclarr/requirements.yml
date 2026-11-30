@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-recyclarr.git
-  version: v9.0.0-0
+  version: v9.0.0-2
   name: recyclarr
