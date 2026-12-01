@@ -248,11 +248,11 @@ Reitti can be integrated with [Immich](../immich/README.md).
 If Reitti and Immich do not share a network (like Traefik), you can connect the Reitti container network to Immich by adding the following configuration to your `vars.yml` file:
 
 ```yaml
-immich_container_additional_networks_custom:
+immich_server_container_additional_networks_custom:
   - "{{ reitti_container_network }}"
 ```
 
-On the settings UI, specify `http://mash-immich:2283` to the Immich Server URL.
+On the settings UI, specify `http://mash-immich-server:2283` to the Immich Server URL.
 
 Refer to [this page](https://www.dedicatedcode.com/projects/reitti/latest/configurations/photo-integration/) on the official documentation for details about how to set it up.
 
