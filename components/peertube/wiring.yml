@@ -10,6 +10,8 @@ peertube_enabled: false
 
 peertube_identifier: "{{ mash_playbook_service_identifier_prefix }}peertube"
 
+peertube_architecture: "{{ mash_playbook_architecture }}"
+
 peertube_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}peertube"
 
 peertube_uid: "{{ mash_playbook_uid }}"
