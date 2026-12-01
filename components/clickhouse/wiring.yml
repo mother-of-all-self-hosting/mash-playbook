@@ -9,6 +9,8 @@ clickhouse_enabled: false
 
 clickhouse_identifier: "{{ mash_playbook_service_identifier_prefix }}clickhouse"
 
+clickhouse_architecture: "{{ mash_playbook_architecture }}"
+
 clickhouse_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}clickhouse"
 
 clickhouse_uid: "{{ mash_playbook_uid }}"
