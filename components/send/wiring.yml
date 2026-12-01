@@ -10,6 +10,8 @@ send_enabled: false
 
 send_identifier: "{{ mash_playbook_service_identifier_prefix }}send"
 
+send_architecture: "{{ mash_playbook_architecture }}"
+
 send_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}send"
 
 send_uid: "{{ mash_playbook_uid }}"
