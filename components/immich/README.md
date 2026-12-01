@@ -32,7 +32,8 @@ See the project's [documentation](https://immich.app/docs/overview/welcome) to l
 
 For details about configuring the [Ansible role for Immich](https://github.com/mother-of-all-self-hosting/ansible-role-immich), you can check them via:
 
-- 🌐 [the role's documentation](https://github.com/mother-of-all-self-hosting/ansible-role-immich/blob/main/docs/configuring-immich.md) online
+- 🌐 [the role's `defaults/main.yml`](https://github.com/mother-of-all-self-hosting/ansible-role-immich/blob/main/defaults/main.yml) online
+- 📁 `roles/galaxy/immich/defaults/main.yml` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
 ## Dependencies
 
@@ -611,7 +612,7 @@ You'll need to create an API key in your Immich account and then run a command s
 
 ### Check the service's logs
 
-You can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu mash-immich`.
+You can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu mash-immich-server` (or `journalctl -fu mash-immich-machine-learning` for the Machine Learning component).
 
 ### Fix the password authentication error on Postgres
 
