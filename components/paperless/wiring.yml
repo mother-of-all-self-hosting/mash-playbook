@@ -9,6 +9,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 paperless_enabled: false
 
+paperless_architecture: "{{ mash_playbook_architecture }}"
+
 paperless_identifier: "{{ mash_playbook_service_identifier_prefix }}paperless"
 
 paperless_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}paperless"
