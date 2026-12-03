@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-gitlab-runner.git
-  version: v19.6.1-2
+  version: v19.6.2-1
   name: gitlab_runner
