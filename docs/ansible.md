@@ -60,6 +60,10 @@ This ensures that:
 - you're using a very recent Ansible version, which is less likely to be incompatible with the playbook
 - you also get access to the [agru](https://github.com/etkecc/agru) tool for quicker Ansible role installation (when running `just roles`) compared to `ansible-galaxy`
 
+The image includes Python for the Ansible controller. Each managed host needs its own supported Python interpreter, even if the container runs on that same server. The image used in the examples below ships `ansible-core` 2.22, which supports Python 3.9 through 3.15 on managed hosts. Debian 10 (Buster) ships Python 3.7, which falls below this range. If you use another image tag, check the Target Python column for its `ansible-core` version in the [Ansible support matrix](https://docs.ansible.com/projects/ansible-core/devel/reference_appendices/release_and_maintenance.html#ansible-core-support-matrix).
+
+If the server's default Python is outside the supported range, upgrade the server OS or install a supported Python version on the server and set `ansible_python_interpreter` to its absolute path on the server's host line in `inventory/hosts`.
+
 You can either [run Ansible in a container on the server itself](#running-ansible-in-a-container-on-the-server-itself) or [run Ansible in a container on another computer (not the server)](#running-ansible-in-a-container-on-another-computer-not-the-server).
 
 ### Running Ansible in a container on the server itself
