@@ -30,7 +30,7 @@ For details about configuring the [Ansible role for Radicle Explorer](https://ra
 - 🌐 [the role's documentation](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Azopwjin5Vh5dMgdHWiifJ2cg3bQW/tree/docs/configuring-radicle-explorer.md) online
 - 📁 `roles/galaxy/radicle_explorer/docs/configuring-radicle-explorer.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
-## Prerequisites
+## Dependencies
 
 This service requires the following other services:
 

@@ -30,7 +30,7 @@ For details about configuring the [Ansible role for Radicle HTTP Daemon](https:/
 - 🌐 [the role's documentation](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az3roZFCprFZhmK8BvkrsKwkLZXr56/tree/docs/configuring-radicle-httpd.md) online
 - 📁 `roles/galaxy/radicle_httpd/docs/configuring-radicle-httpd.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
-## Prerequisites
+## Dependencies
 
 This service requires the following other services:
 

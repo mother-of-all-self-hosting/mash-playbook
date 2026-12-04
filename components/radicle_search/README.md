@@ -30,7 +30,7 @@ For details about configuring the [Ansible role for radicle-search](https://radi
 - 🌐 [the role's documentation](https://radicle.network/nodes/progressiv.radicle.garden/rad%253AzcZtvqNbQKGT9h17g5Mzbx9LjjVp/tree/docs/configuring-radicle-search.md) online
 - 📁 `roles/galaxy/radicle_search/docs/configuring-radicle-search.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
-## Prerequisites
+## Dependencies
 
 This service requires the following other services:
 

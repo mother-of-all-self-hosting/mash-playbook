@@ -30,7 +30,7 @@ For details about configuring the [Ansible role for keyoxide-web](https://radicl
 - 🌐 [the role's documentation](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az3m9zZgMmAQX5aVtj5Y9KYRnhjVrt/tree/docs/configuring-keyoxide.md) online
 - 📁 `roles/galaxy/keyoxide/docs/configuring-keyoxide.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
-## Prerequisites
+## Dependencies
 
 This service requires the following other services:
 
