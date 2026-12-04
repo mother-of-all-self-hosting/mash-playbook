@@ -30,6 +30,10 @@ For details about configuring the [Ansible role for VersaTiles](https://github.c
 - 🌐 [the role's documentation](https://github.com/mother-of-all-self-hosting/ansible-role-versatiles/blob/main/docs/configuring-versatiles.md) online
 - 📁 `roles/galaxy/versatiles/docs/configuring-versatiles.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
+## Prerequisites
+
+The service requires you to prepare a built tile data file (`*.versatiles`). Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-versatiles/blob/main/docs/configuring-versatiles.md#prerequisites) on the role's documentation for details.
+
 ## Dependencies
 
 This service requires the following other services:
