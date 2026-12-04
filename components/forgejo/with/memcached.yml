@@ -4,5 +4,18 @@
 
 ---
 
-forgejo_config_cache_host: "{{ forgejo_cache_memcache_socket_path_container + '/memcached.sock' if forgejo_cache_memcache_socket_enabled else memcached_identifier + ':' + (memcached_container_http_port | string) }}"
+# The role uses one host variable for all cache adapters. Keep the Redis branches
+# in sync with its defaults until it exposes a separate Memcached endpoint.
+forgejo_config_cache_host: |
+  {%- if forgejo_config_cache_adapter == 'memcache' -%}
+    {{ forgejo_cache_memcache_socket_path_container + '/memcached.sock' if forgejo_cache_memcache_socket_enabled else memcached_identifier + ':' + (memcached_container_http_port | string) }}
+  {%- elif forgejo_config_cache_adapter == 'redis' -%}
+    {%- if forgejo_cache_redis_socket_enabled -%}
+      redis+socket://{{ forgejo_cache_redis_socket_path_container + forgejo_redis_socket_path }}?db={{ forgejo_redis_database }}?pool_size=100&idle_timeout=180s
+    {%- else -%}
+      redis://{{ forgejo_redis_username | urlencode | replace('/', '%2F') }}:{{ forgejo_redis_password | urlencode | replace('/', '%2F') }}@{{ forgejo_redis_hostname }}:{{ forgejo_redis_port }}/{{ forgejo_redis_database }}?pool_size=100&idle_timeout=180s
+    {%- endif -%}
+  {%- elif forgejo_config_cache_adapter == 'redis-cluster' -%}
+    redis+cluster://{{ forgejo_redis_username | urlencode | replace('/', '%2F') }}:{{ forgejo_redis_password | urlencode | replace('/', '%2F') }}@{{ forgejo_redis_hostname }}:{{ forgejo_redis_port }}/{{ forgejo_redis_database }}?pool_size=100&idle_timeout=180s
+  {%- endif -%}
 forgejo_cache_memcache_socket_path_host: "{{ memcached_run_path }}"
