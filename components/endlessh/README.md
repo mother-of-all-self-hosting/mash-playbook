@@ -74,9 +74,7 @@ endlessh_container_ssh_host_bind_port: YOUR_PORT_NUMBER_HERE
 
 ## Usage
 
-After running the command for installation, the Endlessh instance becomes available and starts running on the server, listening to the specified port (port 22 by default).
-
-You can customize how it works with the `endlessh_container_extra_arguments_custom` variable. Refer to [this section](https://github.com/shizunge/endlessh-go/blob/main/README.md#usage) of the documentation for available arguments.
+After running the command for installation, the Endlessh instance becomes available and starts running on the server, listening to the specified port (port 22 by default). Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-endlessh/blob/main/docs/configuring-endlessh.md#usage) on the role's documentation for details about the usage.
 
 ### Integrating with Prometheus (optional)
 
@@ -85,7 +83,7 @@ Endlessh can natively expose metrics to [Prometheus](../prometheus/README.md).
 As the metrics is off by default, you can turn it via the CLI argument `-enable_prometheus` as below:
 
 ```yaml
-endlessh_container_extra_arguments_custom:
+endlessh_process_extra_arguments_custom:
   - "-enable_prometheus"
 ```
 
