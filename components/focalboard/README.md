@@ -32,6 +32,8 @@ For details about configuring the [Ansible role for Focalboard](https://github.c
 
 ## Dependencies
 
+The default Focalboard installation requires a Linux `amd64` host. The default container image is available only for `linux/amd64`, and the Ansible role has no self-build option.
+
 This service requires the following other services:
 
 - [Postgres](../postgres/README.md) / [SQLite](https://www.sqlite.org/) database
