@@ -129,7 +129,7 @@ Components can also live in the inventory, to extend the playbook without changi
 💡 The easiest way to start is to copy the component of a similar service and adapt it. It is recommended to take a look at the components as below first to grasp the whole picture:
 
 - [`actual`](../components/actual): simple one with Traefik
-- [`freescout`](../components/freescout): with multiple databases (Postgres, MariaDB, SQLite)
+- [`docuseal`](../components/docuseal): with multiple databases (Postgres, MariaDB, SQLite)
 - [`pinepods`](../components/postgres): with multiple databases and a Valkey data-store
 - [`opengist`](../components/opengist): with multiple databases, an additional component (Meilisearch), and optional Prometheus metrics
 - [`reitti`](../components/reitti): with multiple systemd services
