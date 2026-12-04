@@ -48,7 +48,7 @@ vector_enabled: true
 ########################################################################
 ```
 
-Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-vector/blob/main/docs/configuring-vector.md#adjusting-the-playbook-configuration) on the role's documentation for details about integrating Vector with Grafana Loki and Prometheus, and exposing its GraphQL API, etc.
+Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-vector/blob/main/docs/configuring-vector.md#adjusting-the-playbook-configuration) on the role's documentation for details about integrating Vector with Grafana Loki and Prometheus, etc.
 
 ## Usage
 
