@@ -8,6 +8,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 docmost_enabled: false
 
+docmost_architecture: "{{ mash_playbook_architecture }}"
+
 docmost_identifier: "{{ mash_playbook_service_identifier_prefix }}docmost"
 
 docmost_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}docmost"
