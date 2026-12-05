@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-homarr.git
-  version: v2.14.0-6
+  version: v2.14.0-7
   name: homarr
