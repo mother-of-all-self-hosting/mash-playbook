@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-redis.git
-  version: v8.12.0-5
+  version: v8.12.1-0
   name: redis
