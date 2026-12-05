@@ -326,23 +326,21 @@ This playbook supports [LLDAP](https://github.com/lldap/lldap), and it is possib
 
 First, the LLDAP instance needs to be installed. Refer to [this page](../lldap/README.md) for the instruction.
 
-Then, proceed to configure the LDAP application on the Nextcloud to have it connect to the LLDAP instance. By default the playbook is configured to use the user specified with `lldap_environment_variables_lldap_ldap_user_dn` for binding. To use another user (with search privileges), add the following configuration to your `vars.yml` file:
+In the LLDAP web UI, create a dedicated `nextcloud-bind` user, give it a unique password, and add it to the `lldap_strict_readonly` group. Set the bind username in your `vars.yml` file for both new and existing deployments:
 
 ```yaml
-nextcloud_ldap_agent_name_uid: USERNAME_FOR_BINDING_HERE
+nextcloud_ldap_agent_name_uid: nextcloud-bind
 ```
 
-Run the command below to configure the LDAP application on the Nextcloud instance, so that the instance connects to the LLDAP server:
+For a new LDAP configuration, run the command below with the `nextcloud-bind` user's password. Use a long, randomly generated alphanumeric password when passing it through this command.
 
 ```sh
-just run-tags set-ldap-config-nextcloud -e agent_password=PASSWORD_OF_BIND_USER_HERE
+just run-tags set-ldap-config-nextcloud -e agent_password=NEXTCLOUD_BIND_PASSWORD_HERE
 ```
 
-After running the command successfully, the application's server tab should look like below (note: `uid` is set to `admin`):
+If Nextcloud already uses LLDAP, open **LDAP / AD integration** in Nextcloud's administration settings and select the existing configuration. In the **Server** tab, set **User DN** to `uid=nextcloud-bind,ou=people,<base DN>`, using the value of `lldap_environment_variables_lldap_ldap_base_dn` for `<base DN>`. Set **Password** to the `nextcloud-bind` user's password. The setup command creates a new LDAP configuration, so edit the existing configuration in place when switching its bind account.
 
-[<img src="assets/ldap.webp" title="Server tab on the application's configuration" width="600" alt="Server tab on the application's configuration">](assets/ldap.webp)
-
-If "Configuration OK 🟢" is displayed at the bottom of the tab, the application is configured successfully, and now users on the LLDAP instance can log in to the instance with their LDAP credentials.
+Check that the **Server** tab shows **Configuration OK**, then verify that an existing LLDAP user can log in to Nextcloud.
 
 Refer to [this page](https://docs.nextcloud.com/server/latest/admin_manual/configuration_user/user_auth_ldap.html) on the Nextcloud admin manual for details about other configurations.
 

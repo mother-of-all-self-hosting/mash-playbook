@@ -115,24 +115,18 @@ If you are interested in integrating Pocket ID with [Tinyauth](https://tinyauth.
 
 Pocket ID supports LDAP for user management. This playbook supports [LLDAP](../lldap/README.md), and it is possible to set up the LLDAP instance as a source for users.
 
-After installing it and creating an admin user (and optionally another user with less privileges), you can configure LDAP client settings and the attribute mapping on the Pocket ID's UI.
+After installing LLDAP, create a dedicated `pocket-id-bind` user in the LLDAP web UI, give it a unique password, and add it to the `lldap_strict_readonly` group. Use this account for Pocket ID's directory lookups.
 
 If you enabled configuring additional settings with environment variables (by setting `pocket_id_environment_variable_ui_config_disabled` to `true`), you can follow [this example](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2vTmc3fLqxvpuT9EoZvkErWNZM1K/tree/docs/configuring-pocket-id.md#configure-ldap-server-settings-with-environment-variables-optional) on the role's documentation to override the default values on the playbook per your needs.
 
-If you are looking for a less complicated example to get started, you can refer to the one below to get an idea about how it works. Note **it is not recommended to use a user with admin privileges for binding**, as search privileges are sufficient. On LLDAP it is recommended to use instead a user in the `lldap_strict_readonly` or `lldap_password_manager` group.
+The following `vars.yml` example uses the base DN already configured for LLDAP. Replace `POCKET_ID_BIND_PASSWORD_HERE` with the password you set for `pocket-id-bind`.
 
 ```yaml
-lldap_environment_variables_lldap_ldap_user_dn: admin
-lldap_environment_variables_lldap_ldap_user_pass: PASSWORD_FOR_ADMIN
-lldap_environment_variables_lldap_ldap_base_dn: dc=domain,dc=com
-
-…
-
 # Specify LDAP bind Distinguished Name (dn) for the user
-pocket_id_environment_variable_ldap_bind_dn: uid={{ lldap_environment_variables_lldap_ldap_user_dn }},ou=people,{{ lldap_environment_variables_lldap_ldap_base_dn }}
+pocket_id_environment_variable_ldap_bind_dn: "uid=pocket-id-bind,ou=people,{{ lldap_environment_variables_lldap_ldap_base_dn }}"
 
 # Specify the password for the bind DN account
-pocket_id_environment_variable_ldap_bind_password: "{{ lldap_environment_variables_lldap_ldap_user_pass }}"
+pocket_id_environment_variable_ldap_bind_password: "POCKET_ID_BIND_PASSWORD_HERE"
 
 # Specify the top-level path to search for users and groups
 pocket_id_environment_variable_ldap_base: "{{ lldap_environment_variables_lldap_ldap_base_dn }}"
@@ -144,8 +138,9 @@ pocket_id_environment_variable_ldap_user_search_filter: "(objectClass=person)"
 pocket_id_environment_variable_ldap_user_group_search_filter: "(objectClass=groupOfNames)"
 ```
 
->[!NOTE]
-> You can manually configure these settings for the LDAP server on the UI, if configuring additional settings with environment variable is disabled. This case, make sure to set `ldap://mash-lldap:3890` to "LDAP URL" and enable "skip certificate verification".
+If you manage LDAP settings in the Pocket ID UI, use `uid=pocket-id-bind,ou=people,<base DN>` as the bind DN with your LLDAP base DN and the password for `pocket-id-bind`. For the default LLDAP container address, set **LDAP URL** to `ldap://mash-lldap:3890` and enable **Skip certificate verification**. You can also configure attribute mapping in the UI.
+
+If Pocket ID already uses LLDAP, replace the bind DN and password wherever you manage its LDAP settings. Rerun the playbook if you use `vars.yml`, then verify LDAP user and group sync.
 
 Refer to these guides as well:
 
