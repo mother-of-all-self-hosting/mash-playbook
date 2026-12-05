@@ -18,7 +18,8 @@ and none of the changelog criteria below apply, the version pin alone is usually
 Defer a role bump when a supported installation path needs an upstream ref or artifact that is
 missing or broken, such as a Git tag that a self-build checks out or an image architecture.
 Defer only for breakage the update introduces; if the path already fails at the current pin,
-judge the update on its own and report that breakage separately.
+judge the update on its own and only mention the existing breakage in your summary.
+An architecture that upstream never published is a known limitation, not a defect to report.
 Do not keep release-specific fallbacks (commit pins, `if version == '...'` conditionals, temporary
 overrides) in component wiring, unless the update fixes a security issue users should not wait for.
 Keep service docs (`components/<role>/README.md`) focused on current configuration and lasting procedures.
