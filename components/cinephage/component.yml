@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2026 spatterlight
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+description: Movies and TV shows managed in a single application
+docs:
+  name: Cinephage
+  url: https://github.com/Cinephage/Cinephage
+  section: foss
+activation_prefix: cinephage_
+
+# Entries added to other components' lists, while those components are in use
+inject:
+  systemd_service_manager:
+    services:
+      - name: "{{ cinephage_identifier }}.service"
+        priority: 2000
+        restart_necessary: "{{ cinephage_restart_necessary | bool }}"
+        groups: [mash, cinephage]
+        when: "{{ cinephage_enabled }}"
