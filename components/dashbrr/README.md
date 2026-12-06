@@ -77,7 +77,7 @@ To get started, open the URL with a web browser to create an account.
 
 ### Adding services
 
-Dashbrr shares the container network of Traefik with the other services installed by the playbook, so it can reach them by container name, such as `http://mash-autobrr:7474`, `http://mash-sonarr:8989` or `http://mash-plex:32400`. If a path prefix is set for a service, append it to its URL.
+Dashbrr shares the container network of Traefik with the other services installed by the playbook, so it can reach them by container name, such as `http://mash-autobrr:7474`, `http://mash-sonarr:8989` or `http://mash-plex:32400`. If a path prefix is set for Sonarr, Radarr, Lidarr, Prowlarr, Tautulli or qui, append it to its URL, as they serve under it themselves. Autobrr, Plex, Jellyfin and Seerr are reached without theirs, as Traefik removes it before passing requests on.
 
 ## Troubleshooting
 
