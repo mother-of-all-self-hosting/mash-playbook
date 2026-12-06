@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-06
+
+### Borgmatic uses the native MariaDB hook
+
+If you back up MASH-managed MariaDB databases with Borgmatic, new archives use the native MariaDB hook. To restore a MariaDB dump from an older archive, follow the [legacy restore procedure](components/backup_borg/README.md#restoring-mariadb-from-archives-made-with-the-mysql-hook).
+
+If your inventory customizes or disables backups of MASH-managed MariaDB through `backup_borg_mysql_*`, move those settings to the corresponding `backup_borg_mariadb_*` variables before rerunning the playbook. For a separate MySQL server, explicitly enable `backup_borg_mysql_enabled` and provide its connection settings and database list.
+
 ## 2026-11-21
 
 ### File Browser is no longer exposed to the internet

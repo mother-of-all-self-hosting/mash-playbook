@@ -22,7 +22,7 @@ backup_borg_container_network: "{{ postgres_container_network if postgres_enable
 
 backup_borg_systemd_required_services_list_auto: |
   {{
-    ([mariadb_identifier ~ '.service'] if mariadb_enabled | default(false) and backup_borg_mysql_enabled else [])
+    ([mariadb_identifier ~ '.service'] if mariadb_enabled | default(false) and backup_borg_mariadb_enabled else [])
     +
     ([mongodb_identifier ~ '.service'] if mongodb_enabled | default(false) and backup_borg_mongodb_enabled else [])
     +
@@ -31,14 +31,14 @@ backup_borg_systemd_required_services_list_auto: |
 
 backup_borg_location_exclude_patterns_auto: |
   {{
-    ([mariadb_data_path] if mariadb_enabled | default(false) and backup_borg_mysql_enabled else [])
+    ([mariadb_data_path] if mariadb_enabled | default(false) and backup_borg_mariadb_enabled else [])
     +
     ([postgres_data_path] if postgres_enabled | default(false) and backup_borg_postgresql_enabled else [])
   }}
 
 backup_borg_mariadb_enabled: "{{ mariadb_enabled | default(false) }}"
 backup_borg_mongodb_enabled: "{{ mongodb_enabled | default(false) }}"
-backup_borg_mysql_enabled: "{{ mariadb_enabled | default(false) }}"
+backup_borg_mysql_enabled: false
 backup_borg_postgresql_enabled: "{{ postgres_enabled | default(false) }}"
 
 backup_borg_storage_archive_name_format: "{{ mash_playbook_service_identifier_prefix }}-{now:%Y-%m-%d-%H%M%S}"
