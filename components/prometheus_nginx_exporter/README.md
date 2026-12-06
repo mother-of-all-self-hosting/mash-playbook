@@ -37,6 +37,7 @@ For details about configuring the [Ansible role for Prometheus Nginx Exporter](h
 
 This service requires the following other services:
 
+- [Nginx](../nginx/README.md), or another Nginx server — Web server whose `stub_status` page the exporter reads
 - [Prometheus](../prometheus/README.md) — Metrics collection and alerting monitoring solution
 - (optional) [Grafana](../grafana/README.md) — Web-based tool for visualizing your Prometheus metrics (time-series)
 - (optional) [Traefik](../traefik/README.md) — Reverse-proxy server for exposing Prometheus Nginx Exporter
