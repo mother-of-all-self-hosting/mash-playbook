@@ -79,6 +79,8 @@ To get started, open the URL with a web browser to create an account.
 
 Dashbrr shares the container network of Traefik with the other services installed by the playbook, so it can reach them by container name, such as `http://mash-autobrr:7474`, `http://mash-sonarr:8989` or `http://mash-plex:32400`. If a path prefix is set for Sonarr, Radarr, Lidarr, Prowlarr, Tautulli or qui, append it to its URL, as they serve under it themselves. Autobrr, Plex, Jellyfin and Seerr are reached without theirs, as Traefik removes it before passing requests on.
 
+These URLs only work inside the container network, so also set each service's "Access URL" to its public address, such as `https://mash.example.com/sonarr`. Otherwise the links on the dashboard point at the container URL, which your web browser cannot open.
+
 ## Troubleshooting
 
 Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-dashbrr/blob/main/docs/configuring-dashbrr.md#troubleshooting) on the role's documentation for details.
