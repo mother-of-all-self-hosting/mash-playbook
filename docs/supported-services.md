@@ -125,6 +125,7 @@ Below is an exhaustive list of the free and open-source software for self-hostin
 | [Healthchecks](https://healthchecks.io/) | Cron job monitoring solution | [Link](../components/healthchecks/README.md) |
 | [Heimdall](https://heimdall.site/) | Dashboard for web applications | [Link](../components/heimdall/README.md) |
 | [HeyForm](https://github.com/heyform/heyform) | Form builder that lets you create, customize, and automate forms | [Link](../components/heyform/README.md) |
+| [HolyArrs](https://holyarrs.com/) | A single app for shows, movies, music and downloads | [Link](../components/holyarrs/README.md) |
 | [Homarr](https://homarr.dev/) | Dashboard for your applications and services | [Link](../components/homarr/README.md) |
 | [Hubsite](https://github.com/moan0s/hubsite) | A simple, static site that shows an overview of the available services | [Link](../components/hubsite/README.md) |
 | [I hate money](https://github.com/spiral-project/ihatemoney) | Shared budget manager | [Link](../components/ihatemoney/README.md) |
