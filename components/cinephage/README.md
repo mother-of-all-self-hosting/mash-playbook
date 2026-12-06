@@ -53,9 +53,6 @@ cinephage_enabled: true
 
 cinephage_hostname: cinephage.example.com
 
-# Put a strong secret below, generated with `pwgen -s 64 1` or in another way
-cinephage_environment_variables_better_auth_secret: ''
-
 ########################################################################
 #                                                                      #
 # /cinephage                                                           #
@@ -63,9 +60,15 @@ cinephage_environment_variables_better_auth_secret: ''
 ########################################################################
 ```
 
-Cinephage uses the secret to sign sessions and encrypt the credentials it stores. Keep a copy of it: changing it later signs every user out and makes those credentials unreadable.
-
 **Note**: hosting Cinephage under a subpath (by configuring the `cinephage_path_prefix` variable) does not seem to be possible due to Cinephage's technical limitations.
+
+### Set a random string
+
+You also need to set a random string to the variable as below by adding the following configuration to your `vars.yml` file. The value can be generated with `pwgen -s 64 1` or in another way.
+
+```yaml
+cinephage_environment_variables_better_auth_secret: YOUR_SECRET_KEY_HERE
+```
 
 ### Mounting your media library and downloads
 
