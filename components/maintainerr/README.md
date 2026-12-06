@@ -77,7 +77,7 @@ After running the command for installation, the Maintainerr instance becomes ava
 
 To get started, open the URL with a web browser and connect Maintainerr to your media server. To connect the Plex Media Server installed by the playbook, use the hostname `mash-plex` and the port `32400`. To connect Jellyfin, use `http://mash-jellyfin:8096`.
 
-Maintainerr shares the container network of Traefik with the [Seerr](../seerr/README.md), [Sonarr](../sonarr/README.md), [Radarr](../radarr/README.md) and [Tautulli](../tautulli/README.md) instances installed by the playbook, so it can reach them by container name: `http://mash-seerr:5055`, `http://mash-sonarr:8989`, `http://mash-radarr:7878` and `http://mash-tautulli:8181`. If a path prefix is set for one of them, append it to its URL.
+Maintainerr shares the container network of Traefik with the [Seerr](../seerr/README.md), [Sonarr](../sonarr/README.md), [Radarr](../radarr/README.md) and [Tautulli](../tautulli/README.md) instances installed by the playbook, so it can reach them by container name: `http://mash-seerr:5055`, `http://mash-sonarr:8989`, `http://mash-radarr:7878` and `http://mash-tautulli:8181`. If a path prefix is set for Sonarr, Radarr or Tautulli, append it to its URL. Seerr is reached without its path prefix, as Traefik removes it before passing requests on.
 
 ## Troubleshooting
 
