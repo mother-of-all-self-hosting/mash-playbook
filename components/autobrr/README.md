@@ -82,6 +82,7 @@ Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-ro
 ## Related services
 
 - "* Arr" applications — [Homarr](../homarr/README.md) / [Radarr](../radarr/README.md) / [Sonarr](../sonarr/README.md)
+- [Dashbrr](../dashbrr/README.md)
 - [Jackett](../jackett/README.md)
 - [Jellyfin](../jellyfin/README.md)
 - [Seerr](../seerr/README.md)

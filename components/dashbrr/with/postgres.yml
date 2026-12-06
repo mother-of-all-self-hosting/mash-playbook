@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
+# SPDX-FileCopyrightText: 2026 spatterlight
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+dashbrr_database_hostname: "{{ postgres_connection_hostname if postgres_enabled and not dashbrr_database_socket_enabled else '' }}"
+dashbrr_database_port: "{{ postgres_connection_port if postgres_enabled else '5432' }}"
+dashbrr_database_password: "{{ (mash_playbook_generic_secret_key + ':dashbrr.db') | hash('sha512') | to_uuid }}"
+dashbrr_database_socket_path_host: "{{ postgres_run_path }}"
