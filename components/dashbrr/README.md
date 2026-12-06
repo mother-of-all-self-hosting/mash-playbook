@@ -74,6 +74,8 @@ To get started, open the URL with a web browser to create an account.
 
 >[!IMPORTANT]
 > Until it has a user, Dashbrr lets whoever opens it first create the account that owns the instance, so it is recommended to create yours immediately after the installation. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-dashbrr/blob/main/docs/configuring-dashbrr.md#create-the-first-account-promptly) on the role's documentation for how to create it before the service becomes reachable.
+>
+> If Dashbrr uses the Postgres instance installed by the playbook, run the playbook with `--tags=setup-postgres,setup-dashbrr` instead of `--tags=setup-dashbrr` before creating the account that way, as Dashbrr's database is created by Postgres's setup.
 
 ### Adding services
 
