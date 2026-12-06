@@ -79,6 +79,8 @@ nginx_configuration_extension: |
   }
 ```
 
+If `nginx_configuration_extension` is already set in your `vars.yml` file, add the `server` block to its value instead, as setting the variable a second time replaces the first value.
+
 To read the metrics of another Nginx server instead, refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-prometheus-nginx-exporter/blob/main/docs/configuring-prometheus-nginx-exporter.md#set-the-uri-to-scrape) on the role's documentation.
 
 ## Usage
