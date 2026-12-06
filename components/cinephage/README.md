@@ -78,7 +78,7 @@ To give Cinephage access to your media library and downloads, mount them into it
 
 After running the command for installation, the Cinephage instance becomes available at the URL specified with `cinephage_hostname`. With the configuration above, the service is hosted at `https://cinephage.example.com`.
 
-To get started, open the URL with a web browser to create the owner account. On its first start Cinephage downloads a browser it uses for solving captchas (about 1.3 GB), so this may take several minutes.
+To get started, open the URL with a web browser to create the owner account.
 
 >[!IMPORTANT]
 > Cinephage serves an unauthenticated setup page until its first account exists, so it is recommended to create the account immediately after the installation. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-cinephage/blob/main/docs/configuring-cinephage.md#create-the-first-account-promptly) on the role's documentation for how to put it behind HTTP Basic authentication until then.
