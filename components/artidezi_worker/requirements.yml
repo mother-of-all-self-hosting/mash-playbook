@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-artidezi-worker.git
-  version: v2026.12.06.3-1
+  version: v2026.12.06.4-0
   name: artidezi_worker
