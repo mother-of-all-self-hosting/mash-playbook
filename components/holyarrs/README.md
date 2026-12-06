@@ -76,9 +76,9 @@ To get started, open the URL with a web browser to create the owner account.
 
 ### Connecting to other services
 
-HolyArrs shares the container network of Traefik with the [qBittorrent](../qbittorrent/README.md), [Plex Media Server](../plex/README.md) and [Jellyfin](../jellyfin/README.md) instances installed by the playbook, so it can reach them by container name: `http://mash-qbittorrent:8080`, `http://mash-plex:32400` and `http://mash-jellyfin:8096`. If a path prefix is set for one of them, append it to its URL.
+HolyArrs shares the container network of Traefik with the [qBittorrent](../qbittorrent/README.md), [Plex Media Server](../plex/README.md) and [Jellyfin](../jellyfin/README.md) instances installed by the playbook, so it can reach them by container name: `http://mash-qbittorrent:8080`, `http://mash-plex:32400` and `http://mash-jellyfin:8096`. They are reached without their path prefixes, as Traefik removes them before passing requests on.
 
-The same goes for the [Sonarr](../sonarr/README.md), [Radarr](../radarr/README.md), [Lidarr](../lidarr/README.md), [Prowlarr](../prowlarr/README.md), [Bazarr](../bazarr/README.md) and [Seerr](../seerr/README.md) instances, if you import your setup from them.
+The same goes for the [Sonarr](../sonarr/README.md), [Radarr](../radarr/README.md), [Lidarr](../lidarr/README.md), [Prowlarr](../prowlarr/README.md), [Bazarr](../bazarr/README.md) and [Seerr](../seerr/README.md) instances, if you import your setup from them. Bazarr and Seerr are reached without their path prefixes too. If a path prefix is set for Sonarr, Radarr, Lidarr or Prowlarr, append it to its URL, as they serve under it themselves.
 
 ## Troubleshooting
 
