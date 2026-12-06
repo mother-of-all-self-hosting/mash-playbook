@@ -1,0 +1,5 @@
+---
+
+- src: git+https://github.com/mother-of-all-self-hosting/ansible-role-maintainerr.git
+  version: v3.33.0-0
+  name: maintainerr
