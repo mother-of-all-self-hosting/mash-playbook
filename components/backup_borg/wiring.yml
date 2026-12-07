@@ -18,7 +18,7 @@ backup_borg_gid: "{{ mash_playbook_gid }}"
 
 backup_borg_container_image_self_build: "{{ mash_playbook_architecture not in ['amd64', 'arm32', 'arm64'] }}"
 
-backup_borg_container_network: "{{ postgres_container_network if postgres_enabled else backup_borg_identifier }}"
+backup_borg_container_network: "{{ postgres_container_network if postgres_enabled | default(false) else backup_borg_identifier }}"
 
 backup_borg_systemd_required_services_list_auto: |
   {{
