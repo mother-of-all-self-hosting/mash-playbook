@@ -48,7 +48,9 @@ headscale_hostname: headscale.example.com
 
 ## Usage
 
-After running the command for installation, the Headscale instance becomes available at the URL specified with `headscale_hostname` and `headscale_path_prefix`. With the configuration above, the service is hosted at `https://headscale.example.com`.
+With the configuration above, Headscale is available at the root path (`/`) of its dedicated hostname, `https://headscale.example.com/`.
+
+Headscale has limitations when hosted under a subpath. See the [role guide’s caveat on `headscale_path_prefix`](https://github.com/mother-of-all-self-hosting/ansible-role-headscale/blob/main/docs/configuring-headscale.md#set-the-hostname).
 
 Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-headscale/blob/main/docs/configuring-headscale.md#usage) on the role's documentation for details about how to use Headscale.
 
