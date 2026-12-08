@@ -5,7 +5,7 @@
 
 ---
 
-description: Central storage of versioned flows for Apache NiFi
+description: Central storage of versioned flows for Apache NiFi (deprecated)
 docs:
   name: Apache NiFi Registry
   url: https://nifi.apache.org/projects/registry/
