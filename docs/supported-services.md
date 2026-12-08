@@ -34,7 +34,7 @@ Below is an exhaustive list of the free and open-source software for self-hostin
 | [AnonymousOverflow](https://github.com/httpjamesm/AnonymousOverflow) | Frontend for StackOverflow | [Link](../components/anonymousoverflow/README.md) |
 | [Apache Answer](https://answer.apache.org/) | Q&A community platform software for teams | [Link](../components/answer/README.md) |
 | [Apache NiFi](https://nifi.apache.org/) | System to process and distribute data | [Link](../components/nifi/README.md) |
-| [Apache NiFi Registry](https://nifi.apache.org/projects/registry/) | Central storage of versioned flows for Apache NiFi | [Link](../components/nifi_registry/README.md) |
+| [Apache NiFi Registry](https://nifi.apache.org/projects/registry/) | Central storage of versioned flows for Apache NiFi (deprecated) | [Link](../components/nifi_registry/README.md) |
 | [Apache Tika Server](https://github.com/apache/tika-docker) | Detects and extracts metadata and text from many file types | [Link](../components/tika/README.md) |
 | [APISIX](https://apisix.apache.org/docs/apisix/getting-started/README/) | API gateway and ingress controller | [Link](../components/apisix/README.md) |
 | [Apprise API](https://github.com/caronc/apprise-api) | Lightweight REST framework that wraps the Apprise Notification Library | [Link](../components/apprise/README.md) |
