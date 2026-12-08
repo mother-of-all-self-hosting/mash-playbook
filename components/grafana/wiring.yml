@@ -8,6 +8,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 grafana_enabled: false
 
+grafana_architecture: "{{ mash_playbook_architecture }}"
+
 grafana_identifier: "{{ mash_playbook_service_identifier_prefix }}grafana"
 
 grafana_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}grafana"
