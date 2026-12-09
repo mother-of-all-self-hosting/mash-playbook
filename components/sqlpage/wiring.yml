@@ -8,6 +8,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 sqlpage_enabled: false
 
+sqlpage_architecture: "{{ mash_playbook_architecture }}"
+
 sqlpage_identifier: "{{ mash_playbook_service_identifier_prefix }}sqlpage"
 
 sqlpage_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}sqlpage"
