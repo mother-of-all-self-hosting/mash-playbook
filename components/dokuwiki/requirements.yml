@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-dokuwiki.git
-  version: v2026-07-14c-9
+  version: v2026-07-14d-0
   name: dokuwiki
