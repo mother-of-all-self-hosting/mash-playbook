@@ -9,6 +9,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 omnitools_enabled: false
 
+omnitools_architecture: "{{ mash_playbook_architecture }}"
+
 omnitools_identifier: "{{ mash_playbook_service_identifier_prefix }}omnitools"
 
 omnitools_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}omnitools"
