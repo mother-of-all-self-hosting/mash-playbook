@@ -8,6 +8,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 asciinema_server_enabled: false
 
+asciinema_server_architecture: "{{ mash_playbook_architecture }}"
+
 asciinema_server_identifier: "{{ mash_playbook_service_identifier_prefix }}asciinema-server"
 
 asciinema_server_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}asciinema-server"
