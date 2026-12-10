@@ -17,6 +17,6 @@ inject:
     services:
       - name: "{{ apisix_identifier }}.service"
         priority: 2000
-        restart_necessary: true
+        restart_necessary: "{{ apisix_restart_necessary | bool }}"
         groups: [mash, apisix]
         when: "{{ apisix_enabled }}"
