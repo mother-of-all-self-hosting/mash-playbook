@@ -9,6 +9,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 pihole_enabled: false
 
+pihole_architecture: "{{ mash_playbook_architecture }}"
+
 pihole_identifier: "{{ mash_playbook_service_identifier_prefix }}pihole"
 
 pihole_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}pihole"
