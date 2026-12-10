@@ -9,6 +9,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 flaresolverr_enabled: false
 
+flaresolverr_architecture: "{{ mash_playbook_architecture }}"
+
 flaresolverr_identifier: "{{ mash_playbook_service_identifier_prefix }}flaresolverr"
 
 flaresolverr_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}flaresolverr"
