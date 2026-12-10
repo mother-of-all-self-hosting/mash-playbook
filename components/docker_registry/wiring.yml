@@ -8,6 +8,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 docker_registry_enabled: false
 
+docker_registry_architecture: "{{ mash_playbook_architecture }}"
+
 docker_registry_identifier: "{{ mash_playbook_service_identifier_prefix }}docker-registry"
 
 docker_registry_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}docker-registry"
