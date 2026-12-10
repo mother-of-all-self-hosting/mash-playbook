@@ -20,15 +20,13 @@ If you've configured your DNS records and the playbook, you can start the instal
 
 ## Update Ansible roles
 
-Before installing, update your playbook directory and the Ansible roles that this playbook uses and fetches from outside, by running `just update`.
+Before installing, update your playbook directory and the Ansible roles that this playbook uses and fetches from outside by running `just update`.
 
-If you only update the playbook directory (e.g. with `git pull`), the Ansible roles are installed and updated automatically when you run the playbook with `just`.
+If you only update the playbook directory (e.g. with `git pull`), the Ansible roles are installed and updated automatically when running the playbook with the [`just`](https://github.com/casey/just) tool. If the `just` tool is not available, you can run the `ansible-galaxy` tool directly: `git pull; rm -rf roles/galaxy; ansible-galaxy install -r requirements.yml -p roles/galaxy/ --force`
 
-If you don't have either `just` tool, you can run the `ansible-galaxy` tool directly: `rm -rf roles/galaxy; ansible-galaxy install -r requirements.yml -p roles/galaxy/ --force`
+For details about `just` commands, take a look at this page: [Running `just` commands](just.md).
 
-For details about `just` commands, take a look at: [Running `just` commands](just.md).
-
-**Note**: if you're not using the [`just`](https://github.com/casey/just) utility, you need to generate `setup.yml`, `requirements.yml` and `group_vars/mash_servers/` from the [`components/` directory](../components) yourself (again after each playbook update), by running `bin/ansible-python.sh bin/optimize.py --components-path=components --inventory-path=inventory --all-components --dst-requirements-yml-path=requirements.yml --dst-setup-yml-path=setup.yml --dst-group-vars-path=group_vars/mash_servers`. If you are using `just`, these files are created and maintained up-to-date automatically.
+**Note**: if `just` is not available, you need to generate necessary files after each playbook update by running this command: `bin/ansible-python.sh bin/optimize.py --components-path=components --inventory-path=inventory --all-components --dst-requirements-yml-path=requirements.yml --dst-setup-yml-path=setup.yml --dst-group-vars-path=group_vars/mash_servers`.
 
 ## Installing services
 
@@ -36,7 +34,7 @@ The Ansible playbook's tasks are tagged, so that certain parts of the Ansible pl
 
 The general command syntax is:
 
-- (**recommended**) when using `just`: `just run-tags COMMA_SEPARATED_TAGS_GO_HERE`
+- when using `just`: `just run-tags COMMA_SEPARATED_TAGS_GO_HERE`
 - when not using `just`: `ansible-playbook -i inventory/hosts setup.yml --tags=COMMA_SEPARATED_TAGS_GO_HERE`
 
 It is recommended to get yourself familiar with the [playbook tags](playbook-tags.md) before proceeding.
