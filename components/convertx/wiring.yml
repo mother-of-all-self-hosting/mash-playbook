@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 convertx_enabled: false
 
-convertx_architecture: "{{ mash_playbook_architecture }}"
-
 convertx_identifier: "{{ mash_playbook_service_identifier_prefix }}convertx"
 
 convertx_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}convertx"
+
+convertx_architecture: "{{ mash_playbook_architecture }}"
 
 convertx_uid: "{{ mash_playbook_uid }}"
 convertx_gid: "{{ mash_playbook_gid }}"

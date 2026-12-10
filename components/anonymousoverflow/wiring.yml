@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 anonymousoverflow_enabled: false
 
-anonymousoverflow_architecture: "{{ mash_playbook_architecture }}"
-
 anonymousoverflow_identifier: "{{ mash_playbook_service_identifier_prefix }}anonymousoverflow"
 
 anonymousoverflow_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}anonymousoverflow"
+
+anonymousoverflow_architecture: "{{ mash_playbook_architecture }}"
 
 anonymousoverflow_uid: "{{ mash_playbook_uid }}"
 anonymousoverflow_gid: "{{ mash_playbook_gid }}"

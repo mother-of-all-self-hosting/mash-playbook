@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 tautulli_enabled: false
 
-tautulli_architecture: "{{ mash_playbook_architecture }}"
-
 tautulli_identifier: "{{ mash_playbook_service_identifier_prefix }}tautulli"
 
 tautulli_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}tautulli"
+
+tautulli_architecture: "{{ mash_playbook_architecture }}"
 
 tautulli_uid: "{{ mash_playbook_uid }}"
 tautulli_gid: "{{ mash_playbook_gid }}"

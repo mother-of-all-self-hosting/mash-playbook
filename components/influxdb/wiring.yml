@@ -9,9 +9,9 @@ influxdb_enabled: false
 
 influxdb_identifier: "{{ mash_playbook_service_identifier_prefix }}influxdb"
 
-influxdb_architecture: "{{ mash_playbook_architecture }}"
-
 influxdb_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}influxdb"
+
+influxdb_architecture: "{{ mash_playbook_architecture }}"
 
 influxdb_uid: "{{ mash_playbook_uid }}"
 influxdb_gid: "{{ mash_playbook_gid }}"

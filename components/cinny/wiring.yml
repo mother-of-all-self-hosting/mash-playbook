@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 cinny_enabled: false
 
-cinny_architecture: "{{ mash_playbook_architecture }}"
-
 cinny_identifier: "{{ mash_playbook_service_identifier_prefix }}cinny"
 
 cinny_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}cinny"
+
+cinny_architecture: "{{ mash_playbook_architecture }}"
 
 cinny_uid: "{{ mash_playbook_uid }}"
 cinny_gid: "{{ mash_playbook_gid }}"

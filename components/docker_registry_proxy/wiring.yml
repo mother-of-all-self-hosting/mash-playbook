@@ -9,11 +9,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 docker_registry_proxy_enabled: false
 
-docker_registry_proxy_architecture: "{{ mash_playbook_architecture }}"
-
 docker_registry_proxy_identifier: "{{ mash_playbook_service_identifier_prefix }}docker-registry-proxy"
 
 docker_registry_proxy_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}docker-registry-proxy"
+
+docker_registry_proxy_architecture: "{{ mash_playbook_architecture }}"
 
 docker_registry_proxy_uid: "{{ mash_playbook_uid }}"
 docker_registry_proxy_gid: "{{ mash_playbook_gid }}"

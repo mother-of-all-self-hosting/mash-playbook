@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 qbittorrent_enabled: false
 
-qbittorrent_architecture: "{{ mash_playbook_architecture }}"
-
 qbittorrent_identifier: "{{ mash_playbook_service_identifier_prefix }}qbittorrent"
 
 qbittorrent_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}qbittorrent"
+
+qbittorrent_architecture: "{{ mash_playbook_architecture }}"
 
 qbittorrent_uid: "{{ mash_playbook_uid }}"
 qbittorrent_gid: "{{ mash_playbook_gid }}"

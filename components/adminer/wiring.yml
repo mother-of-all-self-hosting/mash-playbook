@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 adminer_enabled: false
 
-adminer_architecture: "{{ mash_playbook_architecture }}"
-
 adminer_identifier: "{{ mash_playbook_service_identifier_prefix }}adminer"
 
 adminer_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}adminer"
+
+adminer_architecture: "{{ mash_playbook_architecture }}"
 
 adminer_uid: "{{ mash_playbook_uid }}"
 adminer_gid: "{{ mash_playbook_gid }}"

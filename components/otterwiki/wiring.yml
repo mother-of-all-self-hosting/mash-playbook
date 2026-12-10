@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 otterwiki_enabled: false
 
-otterwiki_architecture: "{{ mash_playbook_architecture }}"
-
 otterwiki_identifier: "{{ mash_playbook_service_identifier_prefix }}otterwiki"
 
 otterwiki_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}otterwiki"
+
+otterwiki_architecture: "{{ mash_playbook_architecture }}"
 
 otterwiki_uid: "{{ mash_playbook_uid }}"
 otterwiki_gid: "{{ mash_playbook_gid }}"

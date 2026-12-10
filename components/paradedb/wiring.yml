@@ -10,9 +10,9 @@ paradedb_enabled: false
 
 paradedb_identifier: "{{ mash_playbook_service_identifier_prefix }}paradedb"
 
-paradedb_architecture: "{{ mash_playbook_architecture }}"
-
 paradedb_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}paradedb"
+
+paradedb_architecture: "{{ mash_playbook_architecture }}"
 
 paradedb_uid: "{{ mash_playbook_uid }}"
 paradedb_gid: "{{ mash_playbook_gid }}"

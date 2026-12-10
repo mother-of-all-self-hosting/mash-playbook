@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 authelia_enabled: false
 
-authelia_architecture: "{{ mash_playbook_architecture }}"
-
 authelia_identifier: "{{ mash_playbook_service_identifier_prefix }}authelia"
 
 authelia_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}authelia"
+
+authelia_architecture: "{{ mash_playbook_architecture }}"
 
 authelia_uid: "{{ mash_playbook_uid }}"
 authelia_gid: "{{ mash_playbook_gid }}"

@@ -9,11 +9,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 n8n_enabled: false
 
-n8n_architecture: "{{ mash_playbook_architecture }}"
-
 n8n_identifier: "{{ mash_playbook_service_identifier_prefix }}n8n"
 
 n8n_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}n8n"
+
+n8n_architecture: "{{ mash_playbook_architecture }}"
 
 # Runs as 1000:1000
 n8n_uid: "1000"

@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 immich_kiosk_enabled: false
 
-immich_kiosk_architecture: "{{ mash_playbook_architecture }}"
-
 immich_kiosk_identifier: "{{ mash_playbook_service_identifier_prefix }}immich-kiosk"
 
 immich_kiosk_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}immich-kiosk"
+
+immich_kiosk_architecture: "{{ mash_playbook_architecture }}"
 
 immich_kiosk_uid: "{{ mash_playbook_uid }}"
 immich_kiosk_gid: "{{ mash_playbook_gid }}"

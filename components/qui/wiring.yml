@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 qui_enabled: false
 
-qui_architecture: "{{ mash_playbook_architecture }}"
-
 qui_identifier: "{{ mash_playbook_service_identifier_prefix }}qui"
 
 qui_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}qui"
+
+qui_architecture: "{{ mash_playbook_architecture }}"
 
 qui_uid: "{{ mash_playbook_uid }}"
 qui_gid: "{{ mash_playbook_gid }}"

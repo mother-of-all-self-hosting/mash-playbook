@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 lidarr_enabled: false
 
-lidarr_architecture: "{{ mash_playbook_architecture }}"
-
 lidarr_identifier: "{{ mash_playbook_service_identifier_prefix }}lidarr"
 
 lidarr_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}lidarr"
+
+lidarr_architecture: "{{ mash_playbook_architecture }}"
 
 lidarr_uid: "{{ mash_playbook_uid }}"
 lidarr_gid: "{{ mash_playbook_gid }}"

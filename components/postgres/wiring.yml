@@ -7,11 +7,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 postgres_enabled: false
 
-postgres_architecture: "{{ mash_playbook_architecture }}"
-
 postgres_identifier: "{{ mash_playbook_service_identifier_prefix }}postgres"
 
 postgres_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}postgres"
+
+postgres_architecture: "{{ mash_playbook_architecture }}"
 
 postgres_uid: "{{ mash_playbook_uid }}"
 postgres_gid: "{{ mash_playbook_gid }}"

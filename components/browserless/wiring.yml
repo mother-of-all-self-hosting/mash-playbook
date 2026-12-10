@@ -8,11 +8,11 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 browserless_enabled: false
 
-browserless_architecture: "{{ mash_playbook_architecture }}"
-
 browserless_identifier: "{{ mash_playbook_service_identifier_prefix }}browserless"
 
 browserless_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}browserless"
+
+browserless_architecture: "{{ mash_playbook_architecture }}"
 
 browserless_uid: "{{ mash_playbook_uid }}"
 browserless_gid: "{{ mash_playbook_gid }}"
