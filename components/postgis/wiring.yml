@@ -9,6 +9,8 @@
 # The role enables itself by default. It stays disabled, unless enabled in your inventory.
 postgis_enabled: false
 
+postgis_architecture: "{{ mash_playbook_architecture }}"
+
 postgis_identifier: "{{ mash_playbook_service_identifier_prefix }}postgis"
 
 postgis_architecture: "{{ mash_playbook_architecture }}"
