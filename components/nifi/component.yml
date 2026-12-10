@@ -18,6 +18,6 @@ inject:
     services:
       - name: "{{ nifi_identifier }}.service"
         priority: 2000
-        restart_necessary: true
+        restart_necessary: "{{ nifi_restart_necessary | bool }}"
         groups: [mash, nifi]
         when: "{{ nifi_enabled }}"
