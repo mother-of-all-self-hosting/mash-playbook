@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-radarr.git
-  version: v7.0.3-5
+  version: v7.0.3-6
   name: radarr
