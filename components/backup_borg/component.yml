@@ -18,6 +18,6 @@ inject:
     services:
       - name: "{{ backup_borg_identifier }}.timer"
         priority: 5000
-        restart_necessary: true
+        restart_necessary: "{{ backup_borg_restart_necessary | bool }}"
         groups: [mash, backup, borg, backup-borg]
         when: "{{ backup_borg_enabled }}"
