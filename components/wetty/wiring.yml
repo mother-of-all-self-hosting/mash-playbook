@@ -12,6 +12,8 @@ wetty_identifier: "{{ mash_playbook_service_identifier_prefix }}wetty"
 
 wetty_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}wetty"
 
+wetty_architecture: "{{ mash_playbook_architecture }}"
+
 wetty_uid: "{{ mash_playbook_uid }}"
 wetty_gid: "{{ mash_playbook_gid }}"
 
