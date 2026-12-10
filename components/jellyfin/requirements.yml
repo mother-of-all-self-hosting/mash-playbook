@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-jellyfin.git
-  version: v12.4-9
+  version: v12.4-10
   name: jellyfin
