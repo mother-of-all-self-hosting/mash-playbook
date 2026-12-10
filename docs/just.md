@@ -30,9 +30,9 @@ Here are some examples of shortcuts:
 | `just start-all`                               | (Re-)starts all services                                                                                       |
 | `just stop-group postgres`                     | Stop only the Postgres service                                                                                 |
 
-The names printed by `just list-services-all` and `just list-services-own` are the ones `just install-service` and `just setup-service` take. You can search them with `grep` (e.g. `just list-services-all | grep -i wiki`). Before installing a service which is not in use yet, enable it in your `vars.yml` by following its [documentation](supported-services.md).
+The names printed by `just list-services-all` and `just list-services-own` are the ones `just install-service` and `just setup-service` take. You can search them with `grep` (e.g. `just list-services-all | grep -i wiki`).
 
-While [our documentation on prerequisites](prerequisites.md) lists `just` as one of the requirements for installation, using `just` is optional. If you find it difficult to install it, do not find it useful, or want to prefer raw `ansible-playbook` commands for some reason, feel free to run all commands manually. For example, you can run `ansible-galaxy` directly to install the Ansible roles: `rm -rf roles/galaxy; ansible-galaxy install -r requirements.yml -p roles/galaxy/ --force`.
+As using `just` is optional, you can use raw `ansible-playbook` commands if you prefer them. For example, you can run `ansible-galaxy` directly to install the Ansible roles: `rm -rf roles/galaxy; ansible-galaxy install -r requirements.yml -p roles/galaxy/ --force`.
 
 ## Conditional service restart
 
