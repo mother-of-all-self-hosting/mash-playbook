@@ -12,6 +12,8 @@ heimdall_identifier: "{{ mash_playbook_service_identifier_prefix }}heimdall"
 
 heimdall_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}heimdall"
 
+heimdall_architecture: "{{ mash_playbook_architecture }}"
+
 heimdall_uid: "{{ mash_playbook_uid }}"
 heimdall_gid: "{{ mash_playbook_gid }}"
 
