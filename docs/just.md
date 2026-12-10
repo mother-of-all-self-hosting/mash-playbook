@@ -34,6 +34,25 @@ The names printed by `just list-services-all` and `just list-services-own` are t
 
 While [our documentation on prerequisites](prerequisites.md) lists `just` as one of the requirements for installation, using `just` is optional. If you find it difficult to install it, do not find it useful, or want to prefer raw `ansible-playbook` commands for some reason, feel free to run all commands manually. For example, you can run `ansible-galaxy` directly to install the Ansible roles: `rm -rf roles/galaxy; ansible-galaxy install -r requirements.yml -p roles/galaxy/ --force`.
 
+## Conditional service restart
+
+If the role of a service is configured to track its change, running a `install-*` shortcut restarts the service conditionally; the service is restarted only if its configuration or container image changed between runs, or its Docker container uses an older image or configuration.
+
+Here is a list of relevant shortcuts:
+
+| Shortcut                       | Tags added by the recipe      | Restart behavior                               |
+|--------------------------------|-------------------------------|------------------------------------------------|
+| `just install-all`             | `install-all,start`           | Conditional                                    |
+| `just install-service SERVICE` | `install-SERVICE,start-group` | Conditional——services in the specified group   |
+| `just setup-all`               | `setup-all,start`             | Unconditional——every enabled service           |
+| `just setup-service SERVICE`   | `setup-SERVICE,start-group`   | Unconditional——services in the specified group |
+| `just start-all`               | `start-all`                   | Unconditional——every enabled service           |
+| `just start-group GROUP`       | `start-group`                 | Unconditional——services in the specified group |
+
+For raw `ansible-playbook` or `just run-tags` runs, conditional restart applies only when the selected tags include an `install-*` tag and no `setup-*` tag. Any other shortcuts restart targeted services unconditionally.
+
+This behavior can be overridden with the `devture_systemd_service_manager_conditional_restart_enabled` variable. For example, you can force unconditional restarts during installation by running this command: `just install-all --extra-vars='devture_systemd_service_manager_conditional_restart_enabled=false'`
+
 ## Ansible roles and optimization
 
 Before running the playbook (e.g. with `just install-all`), the `just` recipes prepare it for your inventory:
@@ -67,20 +86,3 @@ For example, these two commands are different:
 The just recipe runs `start` tag after `install-all`, while the latter runs only `install-all` tag. The correct shortcut of the latter is `just run-tags install-all`.
 
 Such kind of difference sometimes matters. For example, when you install a server into which you will import old data (refer to [this page](installing.md#installing-a-server-into-which-youll-import-old-data)), you are not supposed to run `just install-all` or `just setup-all`, because these commands start services immediately after installing components, which may prevent you from importing the data.
-
-## Conditional service restart
-
-With conditional restart, a service whose role tracks its changes is restarted only when its configuration or container image changed during the run. An unchanged service is left running, or started if it was stopped. Whether conditional restart applies depends on the playbook tags. The standard `just` recipes add these tags:
-
-| Command                        | Tags added by the recipe      | Restart behavior                             |
-|--------------------------------|-------------------------------|----------------------------------------------|
-| `just install-all`             | `install-all,start`           | Conditional                                  |
-| `just install-service SERVICE` | `install-SERVICE,start-group` | Conditional, within the service's group      |
-| `just setup-all`               | `setup-all,start`             | Unconditional: all targeted services restart |
-| `just setup-service SERVICE`   | `setup-SERVICE,start-group`   | Unconditional, within the service's group    |
-| `just start-all`               | `start-all`                   | Unconditional: all services restart          |
-| `just start-group GROUP`       | `start-group`                 | Unconditional, within the group              |
-
-For raw `ansible-playbook` or `just run-tags` runs, conditional restart applies only when the selected tags include an `install-*` tag and no `setup-*` tag. Any other run with a start or restart tag restarts its targeted services unconditionally.
-
-This behavior can be overridden with the `devture_systemd_service_manager_conditional_restart_enabled` variable. For example, to force unconditional restarts during installation: `just install-all --extra-vars='devture_systemd_service_manager_conditional_restart_enabled=false'`
