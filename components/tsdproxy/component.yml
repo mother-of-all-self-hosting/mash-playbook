@@ -18,7 +18,7 @@ inject:
     services:
       - name: "{{ tsdproxy_identifier }}.service"
         priority: 2000
-        restart_necessary: true
+        restart_necessary: "{{ tsdproxy_restart_necessary | bool }}"
         groups: [mash, tsdproxy]
         when: "{{ tsdproxy_enabled }}"
   container_socket_proxy:
