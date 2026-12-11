@@ -23,7 +23,7 @@ For details about configuring the [Ansible role for Vector](https://github.com/m
 
 This service requires the following other services:
 
-- (optional) [Traefik](../traefik/README.md) — Reverse-proxy server for exposing Vector's API publicly
+- (optional) [Traefik](../traefik/README.md) — Reverse-proxy server for exposing Vector's HTTP endpoints publicly
 - (optional) [Grafana Loki](../loki/README.md) — Log aggregation system that Vector can ship logs to (via a `loki` sink)
 - (optional) [Prometheus](../prometheus/README.md) — Metrics collection solution that can scrape Vector's `prometheus_exporter` sink
 - (optional) [Grafana](../grafana/README.md) — Web-based tool for visualizing the resulting logs and metrics
