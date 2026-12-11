@@ -12,6 +12,8 @@ prometheus_postgres_exporter_identifier: "{{ mash_playbook_service_identifier_pr
 
 prometheus_postgres_exporter_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}prometheus-postgres-exporter"
 
+prometheus_postgres_exporter_architecture: "{{ mash_playbook_architecture }}"
+
 prometheus_postgres_exporter_uid: "{{ mash_playbook_uid }}"
 prometheus_postgres_exporter_gid: "{{ mash_playbook_gid }}"
 
