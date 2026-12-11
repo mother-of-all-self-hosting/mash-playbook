@@ -12,6 +12,8 @@ passbolt_identifier: "{{ mash_playbook_service_identifier_prefix }}passbolt"
 
 passbolt_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}passbolt"
 
+passbolt_architecture: "{{ mash_playbook_architecture }}"
+
 passbolt_uid: "{{ mash_playbook_uid }}"
 passbolt_gid: "{{ mash_playbook_gid }}"
 
