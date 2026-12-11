@@ -12,6 +12,8 @@ vikunja_identifier: "{{ mash_playbook_service_identifier_prefix }}vikunja"
 
 vikunja_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}vikunja"
 
+vikunja_architecture: "{{ mash_playbook_architecture }}"
+
 vikunja_uid: "{{ mash_playbook_uid }}"
 vikunja_gid: "{{ mash_playbook_gid }}"
 
