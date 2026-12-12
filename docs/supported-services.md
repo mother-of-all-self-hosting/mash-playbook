@@ -226,6 +226,7 @@ Below is an exhaustive list of the free and open-source software for self-hostin
 | [Prometheus](https://prometheus.io/) | Metrics collection and alerting monitoring solution | [Link](../components/prometheus/README.md) |
 | [Prometheus Alertmanager](https://github.com/prometheus/alertmanager) | Handles alerts sent by the Prometheus server | [Link](../components/prometheus_alertmanager/README.md) |
 | [Prometheus Blackbox Exporter](https://github.com/prometheus/blackbox_exporter) | Blackbox probing of HTTP/HTTPS/DNS/TCP/ICMP and gRPC endpoints | [Link](../components/prometheus_blackbox_exporter/README.md) |
+| [Prometheus Nginx Exporter](https://github.com/nginx/nginx-prometheus-exporter) | An Nginx metric exporter for Prometheus | [Link](../components/prometheus_nginx_exporter/README.md) |
 | [Prometheus Node Exporter](https://github.com/prometheus/node_exporter) | Exporter for machine metrics | [Link](../components/prometheus_node_exporter/README.md) |
 | [Prometheus Postgres Exporter](https://github.com/prometheus-community/postgres_exporter) | A PostgreSQL metric exporter for Prometheus | [Link](../components/prometheus_postgres_exporter/README.md) |
 | [Prometheus SSH Exporter](https://github.com/treydock/ssh_exporter) | Prometheus exporter for SSH probes | [Link](../components/prometheus_ssh_exporter/README.md) |
