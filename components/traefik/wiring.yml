@@ -10,6 +10,8 @@ traefik_identifier: "{{ mash_playbook_service_identifier_prefix }}traefik"
 
 traefik_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}traefik"
 
+traefik_architecture: "{{ mash_playbook_architecture }}"
+
 traefik_uid: "{{ mash_playbook_uid }}"
 traefik_gid: "{{ mash_playbook_gid }}"
 
