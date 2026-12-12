@@ -12,6 +12,8 @@ uptime_kuma_identifier: "{{ mash_playbook_service_identifier_prefix }}uptime-kum
 
 uptime_kuma_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}uptime-kuma"
 
+uptime_kuma_architecture: "{{ mash_playbook_architecture }}"
+
 uptime_kuma_uid: "{{ mash_playbook_uid }}"
 uptime_kuma_gid: "{{ mash_playbook_gid }}"
 
