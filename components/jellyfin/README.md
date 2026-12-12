@@ -58,6 +58,7 @@ After running the command for installation, the Jellyfin instance becomes availa
 - "* Arr" applications — [Autobrr](../autobrr/README.md) / [Homarr](../homarr/README.md) / [Radarr](../radarr/README.md) / [Sonarr](../sonarr/README.md)
 - [Feishin](../feishin/README.md) — Music player for Navidrome, Jellyfin, Funkwhale, etc.
 - [Jackett](../jackett/README.md)
+- [Maintainerr](../maintainerr/README.md)
 - [Seerr](../seerr/README.md)
 - [Plex](../plex/README.md)
 - [qBittorrent](../qbittorrent/README.md)

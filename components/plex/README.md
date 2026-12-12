@@ -58,6 +58,7 @@ After running the command for installation, the Plex instance becomes available 
 - "* Arr" applications — [Autobrr](../autobrr/README.md) / [Homarr](../homarr/README.md) / [Radarr](../radarr/README.md) / [Sonarr](../sonarr/README.md)
 - [Jackett](../jackett/README.md)
 - [Jellyfin](../jellyfin/README.md)
+- [Maintainerr](../maintainerr/README.md)
 - [Seerr](../seerr/README.md)
 - [Tautulli](../tautulli/README.md)
 - [qBittorrent](../qbittorrent/README.md)
