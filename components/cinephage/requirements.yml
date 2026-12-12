@@ -1,0 +1,5 @@
+---
+
+- src: git+https://github.com/mother-of-all-self-hosting/ansible-role-cinephage.git
+  version: v0.18.2-0
+  name: cinephage
