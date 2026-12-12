@@ -13,6 +13,8 @@ tsdproxy_identifier: "{{ mash_playbook_service_identifier_prefix }}tsdproxy"
 
 tsdproxy_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}tsdproxy"
 
+tsdproxy_architecture: "{{ mash_playbook_architecture }}"
+
 tsdproxy_uid: "{{ mash_playbook_uid }}"
 tsdproxy_gid: "{{ mash_playbook_gid }}"
 
