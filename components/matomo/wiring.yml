@@ -13,6 +13,8 @@ matomo_identifier: "{{ mash_playbook_service_identifier_prefix }}matomo"
 
 matomo_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}matomo"
 
+matomo_architecture: "{{ mash_playbook_architecture }}"
+
 matomo_uid: "{{ mash_playbook_uid }}"
 matomo_gid: "{{ mash_playbook_gid }}"
 
