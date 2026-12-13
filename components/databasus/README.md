@@ -25,7 +25,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 The playbook can install and configure [Databasus](https://databasus.com/) for you.
 
-Databasus is free software for backing up database of PostgreSQL, MySQL, MariaDB, and MongoDB.
+Databasus is free software for backing up database of PostgreSQL, MySQL, MariaDB, MongoDB, and SQLite
 
 See the project's [documentation](https://databasus.com/installation) to learn what Databasus does and why it might be useful to you.
 
