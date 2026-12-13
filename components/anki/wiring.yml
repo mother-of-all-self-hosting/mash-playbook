@@ -12,6 +12,8 @@ anki_identifier: "{{ mash_playbook_service_identifier_prefix }}anki"
 
 anki_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}anki"
 
+anki_architecture: "{{ mash_playbook_architecture }}"
+
 anki_uid: "{{ mash_playbook_uid }}"
 anki_gid: "{{ mash_playbook_gid }}"
 
