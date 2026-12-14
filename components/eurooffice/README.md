@@ -34,7 +34,9 @@ For details about configuring the [Ansible role for Euro-Office](https://radicle
 
 This service requires the following other services:
 
+- [Postgres](../postgres/README.md) database
 - [Traefik](../traefik/README.md) reverse-proxy server
+- (optional) [RabbitMQ](../rabbitmq/README.md)
 
 >[!NOTE]
 > To use an Euro-Office instance to edit office documents, it is necessary to integrate it with another software which functions as a data storage and manages access control for users. **You cannot edit the documents without such integrations.**

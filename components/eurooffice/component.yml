@@ -21,3 +21,9 @@ inject:
         restart_necessary: "{{ eurooffice_restart_necessary | bool }}"
         groups: [mash, eurooffice]
         when: "{{ eurooffice_enabled }}"
+  postgres:
+    managed_databases:
+      - name: "{{ eurooffice_database_name }}"
+        username: "{{ eurooffice_database_username }}"
+        password: "{{ eurooffice_database_password }}"
+        when: "{{ eurooffice_enabled and eurooffice_database_hostname == postgres_connection_hostname and eurooffice_database_enabled }}"
