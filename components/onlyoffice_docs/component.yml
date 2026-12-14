@@ -26,10 +26,10 @@ inject:
       - name: "{{ onlyoffice_docs_database_name }}"
         username: "{{ onlyoffice_docs_database_mariadb_username }}"
         password: "{{ onlyoffice_docs_database_mariadb_password }}"
-        when: "{{ onlyoffice_docs_enabled and onlyoffice_docs_database_mariadb_hostname == mariadb_connection_hostname and onlyoffice_docs_database_type == 'mariadb' }}"
+        when: "{{ onlyoffice_docs_enabled and onlyoffice_docs_database_mariadb_hostname == mariadb_connection_hostname and onlyoffice_docs_database_type == 'mariadb' and onlyoffice_docs_database_enabled }}"
   postgres:
     managed_databases:
       - name: "{{ onlyoffice_docs_database_name }}"
         username: "{{ onlyoffice_docs_database_postgres_username }}"
         password: "{{ onlyoffice_docs_database_postgres_password }}"
-        when: "{{ onlyoffice_docs_enabled and onlyoffice_docs_database_postgres_hostname == postgres_connection_hostname and onlyoffice_docs_database_type == 'postgres' }}"
+        when: "{{ onlyoffice_docs_enabled and onlyoffice_docs_database_postgres_hostname == postgres_connection_hostname and onlyoffice_docs_database_type == 'postgres' and onlyoffice_docs_database_enabled }}"
