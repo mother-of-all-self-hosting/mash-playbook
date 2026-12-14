@@ -81,7 +81,8 @@ To enable the integration, add the following configuration to your `vars.yml` fi
 
 ```yaml
 filebrowser_quantum_config_integrations_office_url: "{{ onlyoffice_docs_scheme }}://{{ onlyoffice_docs_hostname }}"
-filebrowser_quantum_config_integrations_office_secret: "{{ onlyoffice_docs_environment_variables_jwt_secret }}"
+filebrowser_quantum_config_integrations_office_internalurl: "http://{{ onlyoffice_docs_identifier }}:{{ onlyoffice_docs_container_http_port }}"
+filebrowser_quantum_environment_variables_filebrowser_onlyoffice_secret: "{{ onlyoffice_docs_environment_variables_jwt_secret }}"
 ```
 
 ## Troubleshooting

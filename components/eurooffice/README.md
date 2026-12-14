@@ -73,7 +73,8 @@ To enable the integration, add the following configuration to your `vars.yml` fi
 
 ```yaml
 filebrowser_quantum_config_integrations_office_url: "{{ eurooffice_scheme }}://{{ eurooffice_hostname }}"
-filebrowser_quantum_config_integrations_office_secret: "{{ eurooffice_environment_variables_jwt_secret }}"
+filebrowser_quantum_config_integrations_office_internalurl: "http://{{ eurooffice_identifier }}:{{ eurooffice_container_http_port }}"
+filebrowser_quantum_environment_variables_filebrowser_onlyoffice_secret: "{{ eurooffice_environment_variables_jwt_secret }}"
 ```
 
 ## Troubleshooting
