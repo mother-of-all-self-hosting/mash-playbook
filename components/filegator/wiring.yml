@@ -12,9 +12,10 @@ filegator_identifier: "{{ mash_playbook_service_identifier_prefix }}filegator"
 
 filegator_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}filegator"
 
-# Run as www-data:www-data
-filegator_uid: 33
-filegator_gid: 33
+filegator_architecture: "{{ mash_playbook_architecture }}"
+
+filegator_uid: 65532
+filegator_gid: 65532
 
 filegator_container_additional_networks_auto: |
   {{

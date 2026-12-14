@@ -62,11 +62,15 @@ filegator_path_prefix: /filegator
 ########################################################################
 ```
 
+### Set the password for the first administrator
+
+You also need to set a password for the first administrator. Refer to [this section](https://radicle.network/nodes/progressiv.radicle.garden/rad:zBuFgpA5FBmUEcLEXHY9ZBVGpqDM/tree/docs/configuring-filegator.md#specify-the-password-for-the-first-administrator) on the role's documentation.
+
 ## Usage
 
 After running the command for installation, the FileGator instance becomes available at the URL specified with `filegator_hostname` and `filegator_path_prefix`. With the configuration above, the service is hosted at `https://mash.example.com/filegator`.
 
-To get started, open the URL with a web browser, and log in to the instance with the administrator account credentials. The default login credentials can be checked at <https://github.com/filegator/filegator/blob/master/README.md>. **After logging in, make sure to change the credentials.**
+To get started, open the URL with a web browser, and log in to the instance with the administrator account credentials. The default administator username can be checked at <https://github.com/filegator/filegator/blob/master/README.md>.
 
 ## Troubleshooting
 
