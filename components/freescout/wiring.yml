@@ -13,6 +13,10 @@ freescout_identifier: "{{ mash_playbook_service_identifier_prefix }}freescout"
 
 freescout_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}freescout"
 
+# Include the application version so an existing self-built image cannot mask a security update.
+# Remove this override once the role accounts for freescout_version when deciding whether to rebuild.
+freescout_container_image_self_build_name: "etkecc/freescout:{{ freescout_container_image_self_build_repo_version }}-{{ freescout_version }}"
+
 freescout_uid: "{{ mash_playbook_uid }}"
 freescout_gid: "{{ mash_playbook_gid }}"
 
