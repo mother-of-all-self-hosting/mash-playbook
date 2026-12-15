@@ -57,3 +57,5 @@ changedetection_container_additional_networks_auto: |
 
 changedetection_container_labels_traefik_enabled: "{{ mash_playbook_traefik_labels_enabled }}"
 changedetection_container_labels_traefik_docker_network: "{{ mash_playbook_reverse_proxyable_services_additional_network }}"
+
+changedetection_environment_variables_allow_notification_destination_iana_private: true
