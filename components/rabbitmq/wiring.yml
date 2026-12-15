@@ -12,6 +12,8 @@ rabbitmq_identifier: "{{ mash_playbook_service_identifier_prefix }}rabbitmq"
 
 rabbitmq_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}rabbitmq"
 
+rabbitmq_architecture: "{{ mash_playbook_architecture }}"
+
 rabbitmq_uid: "{{ mash_playbook_uid }}"
 rabbitmq_gid: "{{ mash_playbook_gid }}"
 
