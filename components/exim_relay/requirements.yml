@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-exim-relay.git
-  version: v4.100.2-r0-0-0
+  version: v4.100.3-r0-2-1
   name: exim_relay
