@@ -31,4 +31,4 @@ inject:
       - name: "{{ roundcube_database_name }}"
         username: "{{ roundcube_database_postgres_username }}"
         password: "{{ roundcube_database_postgres_password }}"
-        when: "{{ roundcube_enabled and (roundcube_database_postgres_hostname == postgres_connection_hostname or roundcube_database_socket_enabled) and roundcube_database_type == 'postgres' }}"
+        when: "{{ roundcube_enabled and (roundcube_database_postgres_hostname == postgres_connection_hostname or roundcube_database_postgres_socket_enabled) and roundcube_database_type == 'postgres' }}"
