@@ -12,6 +12,8 @@ pghero_identifier: "{{ mash_playbook_service_identifier_prefix }}pghero"
 
 pghero_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}pghero"
 
+pghero_architecture: "{{ mash_playbook_architecture }}"
+
 pghero_uid: "{{ mash_playbook_uid }}"
 pghero_gid: "{{ mash_playbook_gid }}"
 
