@@ -70,7 +70,7 @@ You also need to set a password for the first administrator. Refer to [this sect
 
 After running the command for installation, the FileGator instance becomes available at the URL specified with `filegator_hostname` and `filegator_path_prefix`. With the configuration above, the service is hosted at `https://mash.example.com/filegator`.
 
-To get started, open the URL with a web browser, and log in to the instance with the administrator account credentials. The default administator username can be checked at <https://github.com/filegator/filegator/blob/master/README.md>.
+To get started, open the URL with a web browser, and log in to the instance with the administrator account credentials. The default administrator username can be checked at <https://github.com/filegator/filegator/blob/master/README.md>.
 
 ## Troubleshooting
 
