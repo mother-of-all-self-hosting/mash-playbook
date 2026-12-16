@@ -13,6 +13,8 @@ telegraf_identifier: "{{ mash_playbook_service_identifier_prefix }}telegraf"
 
 telegraf_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}telegraf"
 
+telegraf_architecture: "{{ mash_playbook_architecture }}"
+
 telegraf_uid: "{{ mash_playbook_uid }}"
 telegraf_gid: "{{ mash_playbook_gid }}"
 
