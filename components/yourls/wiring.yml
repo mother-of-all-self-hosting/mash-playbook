@@ -12,6 +12,8 @@ yourls_identifier: "{{ mash_playbook_service_identifier_prefix }}yourls"
 
 yourls_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}yourls"
 
+yourls_architecture: "{{ mash_playbook_architecture }}"
+
 yourls_uid: "{{ mash_playbook_uid }}"
 yourls_gid: "{{ mash_playbook_gid }}"
 
