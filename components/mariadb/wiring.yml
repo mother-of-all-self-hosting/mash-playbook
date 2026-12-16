@@ -11,6 +11,8 @@ mariadb_identifier: "{{ mash_playbook_service_identifier_prefix }}mariadb"
 
 mariadb_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}mariadb"
 
+mariadb_architecture: "{{ mash_playbook_architecture }}"
+
 mariadb_uid: "{{ mash_playbook_uid }}"
 mariadb_gid: "{{ mash_playbook_gid }}"
 
