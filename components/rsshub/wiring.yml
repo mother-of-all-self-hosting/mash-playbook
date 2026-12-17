@@ -12,6 +12,8 @@ rsshub_identifier: "{{ mash_playbook_service_identifier_prefix }}rsshub"
 
 rsshub_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}rsshub"
 
+rsshub_architecture: "{{ mash_playbook_architecture }}"
+
 rsshub_uid: "{{ mash_playbook_uid }}"
 rsshub_gid: "{{ mash_playbook_gid }}"
 
