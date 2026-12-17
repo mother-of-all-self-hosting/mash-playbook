@@ -17,6 +17,8 @@ apisix_identifier: "{{ mash_playbook_service_identifier_prefix }}apisix-gateway"
 
 apisix_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}apisix-gateway"
 
+apisix_architecture: "{{ mash_playbook_architecture }}"
+
 apisix_uid: "{{ mash_playbook_uid }}"
 apisix_gid: "{{ mash_playbook_gid }}"
 
