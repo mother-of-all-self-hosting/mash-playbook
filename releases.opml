@@ -153,7 +153,6 @@
     <outline text="nextcloud" title="nextcloud" type="rss" htmlUrl="https://github.com/nextcloud/server" xmlUrl="https://github.com/nextcloud/server/releases.atom" />
     <outline text="nginx" title="nginx" type="rss" htmlUrl="https://github.com/nginx/nginx" xmlUrl="https://github.com/nginx/nginx/releases.atom" />
     <outline text="nifi" title="nifi" type="rss" htmlUrl="https://github.com/apache/nifi" xmlUrl="https://github.com/apache/nifi/releases.atom" />
-    <outline text="nifi_registry" title="nifi_registry" type="rss" htmlUrl="https://github.com/apache/nifi/tree/main/nifi-registry" xmlUrl="https://github.com/apache/nifi/tree/main/nifi-registry/releases.atom" />
     <outline text="nodebb" title="nodebb" type="rss" htmlUrl="https://github.com/NodeBB/NodeBB" xmlUrl="https://github.com/NodeBB/NodeBB/releases.atom" />
     <outline text="nodered" title="nodered" type="rss" htmlUrl="https://github.com/node-red/node-red" xmlUrl="https://github.com/node-red/node-red/releases.atom" />
     <outline text="ntfy" title="ntfy" type="rss" htmlUrl="https://github.com/binwiederhier/ntfy" xmlUrl="https://github.com/binwiederhier/ntfy/releases.atom" />

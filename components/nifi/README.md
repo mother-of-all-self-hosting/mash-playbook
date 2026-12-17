@@ -94,7 +94,15 @@ For new installations, use a Git-based Flow Registry Client built into NiFi 2.x.
 2. Edit the client's properties and configure the repository and credentials. Follow the selected client's documentation for repository access and authentication. The credentials need permission to write to the target repository to publish versions.
 3. Right-click a process group and choose **Version** → **Start version control**. Select the Git-based client and destination, then save the first version. Confirm that the flow appears in the repository.
 
-Apache has deprecated the standalone NiFi Registry and plans to remove it in NiFi 3.0. If you already use it, [migrate your versioned process groups](../nifi_registry/README.md#migrating-to-a-git-based-flow-registry-client) while you are still on NiFi 2.x.
+## Migrating to a Git-based Flow Registry Client
+
+If you use the standalone Apache NiFi Registry, migrate while you are still on NiFi 2.x and can access the old Registry. Apache plans to remove the standalone Registry in NiFi 3.0.
+
+1. Inventory the flows and versions in use across your NiFi instances, including nested versioned groups. Back up the Registry's data and save any local changes you want to keep. In the Registry UI, use **Actions** → **Export version** to [export each historical version you need](https://nifi.apache.org/docs/nifi-registry-docs/html/user-guide.html#export-a-flow-version). Keep the exports with their bucket, flow and version information. Publishing a process group through the Git-based client starts a fresh version history.
+2. [Add the Git-based client](#versioning-flows-in-git) alongside the existing client. Use a test process group to verify that NiFi can publish to and read from the target repository.
+3. For each process group to migrate in place, right-click it and choose **Version** → **Stop version control**, then **Disconnect**. On the same group, choose **Version** → **Start version control**, select the Git-based client and destination, and save the current flow as its first Git-backed version. For nested flows, publish the child groups before the parent so the parent uses their Git-backed versions. See the [NiFi User Guide on starting version control](https://nifi.apache.org/nifi-docs/user-guide.html#start-version-control).
+4. Verify that NiFi can read the published flow through the Git-based client and that migrated groups reference it, including any nested versioned groups. Keep the old Registry available until all NiFi instances that use it have migrated and the historical exports are backed up.
+5. After verifying all consumers have migrated, remove the old client from **Controller Settings** → **Registry Clients** in each NiFi instance. If MASH deployed your Registry, follow the [decommissioning steps](../../CHANGELOG.md#standalone-apache-nifi-registry-support-removed).
 
 ## Troubleshooting
 

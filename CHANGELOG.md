@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-17
+
+### Standalone Apache NiFi Registry support removed
+
+If you use a MASH-managed standalone Apache NiFi Registry, [migrate your versioned process groups to Git and back up your historical versions](components/nifi/README.md#migrating-to-a-git-based-flow-registry-client) on NiFi 2.x before applying this update. Apache has [deprecated the standalone Registry](https://nifi.apache.org/projects/registry/#deprecation-notice) and plans to remove it in NiFi 3.0.
+
+After verifying the migration, remove the `nifi_registry_*` settings from your inventory and rerun the updated playbook to remove NiFi's automatic systemd dependency and network attachment. Then run `sudo systemctl disable --now mash-nifi-registry.service` on the Registry host, using your configured service name if it differs. Repeat for each Registry instance. The playbook leaves the old Registry installed on the host. You can remove its systemd unit and any dedicated Docker network after verifying no other services use them. Retain the Registry data backup and version exports even if you later remove the old data directory.
+
 ## 2026-12-06
 
 ### Borgmatic uses the native MariaDB hook
