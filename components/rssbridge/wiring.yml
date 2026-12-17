@@ -12,6 +12,8 @@ rssbridge_identifier: "{{ mash_playbook_service_identifier_prefix }}rssbridge"
 
 rssbridge_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}rssbridge"
 
+rssbridge_architecture: "{{ mash_playbook_architecture }}"
+
 # RSS-Brridge can only work with a root user
 rssbridge_uid: "0"
 rssbridge_gid: "33"
