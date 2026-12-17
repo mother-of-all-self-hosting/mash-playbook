@@ -11,6 +11,8 @@ forgejo_runner_identifier: "{{ mash_playbook_service_identifier_prefix }}forgejo
 
 forgejo_runner_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}forgejo-runner"
 
+forgejo_runner_architecture: "{{ mash_playbook_architecture }}"
+
 forgejo_runner_uid: "0"
 forgejo_runner_gid: "0"
 
