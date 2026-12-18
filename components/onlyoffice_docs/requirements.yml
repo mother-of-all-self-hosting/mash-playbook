@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://progressiv.radicle.garden/z3kozTn4Kn5eJtgJQj1aCFUpqxW5Y.git
-  version: v10.0.0-0
+  version: v10.0.0-1
   name: onlyoffice_docs

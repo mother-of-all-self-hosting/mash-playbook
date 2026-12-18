@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://progressiv.radicle.garden/z3baazpMjGxvdYmB7RTqr5WnrSRke.git
-  version: v1.6.1-4
+  version: v1.7.0-0
   name: transfersh

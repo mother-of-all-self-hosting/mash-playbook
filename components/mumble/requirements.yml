@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://progressiv.radicle.garden/z4VBCibmQHyfHKEWTAJmQKBAAjtsv.git
-  version: v1.5.939-0
+  version: v1.6.1001-0
   name: mumble
