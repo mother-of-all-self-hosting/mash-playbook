@@ -12,6 +12,8 @@ nodered_identifier: "{{ mash_playbook_service_identifier_prefix }}nodered"
 
 nodered_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}nodered"
 
+nodered_architecture: "{{ mash_playbook_architecture }}"
+
 nodered_uid: "{{ mash_playbook_uid }}"
 nodered_gid: "{{ mash_playbook_gid }}"
 
