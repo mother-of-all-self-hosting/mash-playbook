@@ -12,6 +12,8 @@ sftpgo_identifier: "{{ mash_playbook_service_identifier_prefix }}sftpgo"
 
 sftpgo_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}sftpgo"
 
+sftpgo_architecture: "{{ mash_playbook_architecture }}"
+
 sftpgo_uid: "{{ mash_playbook_uid }}"
 sftpgo_gid: "{{ mash_playbook_gid }}"
 
