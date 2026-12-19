@@ -12,6 +12,8 @@ infisical_identifier: "{{ mash_playbook_service_identifier_prefix }}infisical"
 
 infisical_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}infisical"
 
+infisical_architecture: "{{ mash_playbook_architecture }}"
+
 # Runs as root for managing SSL certificates (along with a master SSL certificate) internally
 infisical_uid: 0
 infisical_gid: 0
