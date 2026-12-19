@@ -12,6 +12,8 @@ beszel_hub_identifier: "{{ mash_playbook_service_identifier_prefix }}beszel-hub"
 
 beszel_hub_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}beszel-hub"
 
+beszel_hub_architecture: "{{ mash_playbook_architecture }}"
+
 beszel_hub_uid: "{{ mash_playbook_uid }}"
 beszel_hub_gid: "{{ mash_playbook_gid }}"
 
