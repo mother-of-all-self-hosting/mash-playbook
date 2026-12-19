@@ -5,7 +5,7 @@
 
 ---
 
-pocket_id_mailer_enabled: "{{ exim_relay_enabled }}"
+pocket_id_environment_variables_smtp_enabled: "{{ exim_relay_enabled }}"
 # Note these settings are automatically applied only if `pocket_id_environment_variable_ui_config_disabled` is set to `true`.
 # Otherwise, it is still possible to configure SMTP mailer on the Pocket ID's UI.
 pocket_id_environment_variable_smtp_host: "{{ exim_relay_identifier if exim_relay_enabled else '' }}"

@@ -12,8 +12,8 @@ pocket_id_identifier: "{{ mash_playbook_service_identifier_prefix }}pocket-id"
 
 pocket_id_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}pocket-id"
 
-pocket_id_uid: "{{ mash_playbook_uid }}"
-pocket_id_gid: "{{ mash_playbook_gid }}"
+pocket_id_uid: 65532
+pocket_id_gid: 65532
 
 pocket_id_systemd_required_services_list_auto: |
   {{
@@ -22,16 +22,16 @@ pocket_id_systemd_required_services_list_auto: |
 
 pocket_id_systemd_wanted_services_list_auto: |
   {{
-    ([exim_relay_identifier ~ '.service'] if exim_relay_enabled | default(false) and pocket_id_mailer_enabled | default(false) and pocket_id_environment_variable_smtp_host == exim_relay_identifier else [])
+    ([exim_relay_identifier ~ '.service'] if exim_relay_enabled | default(false) and pocket_id_environment_variables_smtp_enabled | default(false) and pocket_id_environment_variable_smtp_host == exim_relay_identifier else [])
     +
-    ([lldap_identifier ~ '.service'] if lldap_enabled | default(false) and pocket_id_ldap_enabled else [])
+    ([lldap_identifier ~ '.service'] if lldap_enabled | default(false) and pocket_id_environment_variables_ldap_enabled else [])
   }}
 
 pocket_id_container_additional_networks_auto: |
   {{
-    ([exim_relay_container_network] if exim_relay_enabled | default(false) and pocket_id_mailer_enabled | default(false) and pocket_id_environment_variable_smtp_host == exim_relay_identifier and pocket_id_container_network != exim_relay_container_network else [])
+    ([exim_relay_container_network] if exim_relay_enabled | default(false) and pocket_id_environment_variables_smtp_enabled | default(false) and pocket_id_environment_variable_smtp_host == exim_relay_identifier and pocket_id_container_network != exim_relay_container_network else [])
     +
-    ([lldap_container_network] if lldap_enabled | default(false) and pocket_id_container_network != lldap_container_network and pocket_id_ldap_enabled else [])
+    ([lldap_container_network] if lldap_enabled | default(false) and pocket_id_container_network != lldap_container_network and pocket_id_environment_variables_ldap_enabled else [])
     +
     ([mash_playbook_reverse_proxyable_services_additional_network] if mash_playbook_reverse_proxyable_services_additional_network else [])
     +
