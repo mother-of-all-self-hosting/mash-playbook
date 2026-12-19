@@ -11,6 +11,8 @@ bind_identifier: "{{ mash_playbook_service_identifier_prefix }}bind"
 
 bind_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}bind"
 
+bind_architecture: "{{ mash_playbook_architecture }}"
+
 # Intentionally not messing around with `bind_uid` and `bind_gid` here.
 # Using custom values doesn't work.
 
