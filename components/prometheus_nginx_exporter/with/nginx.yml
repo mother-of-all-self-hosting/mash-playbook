@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 spatterlight
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+# Nginx serves its `stub_status` page there once it is configured to (see the component's README).
+prometheus_nginx_exporter_nginx_scrape_uri: "{{ ('http://' ~ nginx_identifier ~ ':8081/stub_status') if nginx_enabled else '' }}"
