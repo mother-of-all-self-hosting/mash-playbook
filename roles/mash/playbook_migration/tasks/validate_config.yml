@@ -148,6 +148,17 @@
       The following variables in your configuration need to be renamed: {{ lookup('ansible.builtin.varnames', '^devture_woodpecker_ci_agent_.+', wantlist=True) | join(', ') }}
   when: "lookup('ansible.builtin.varnames', '^devture_woodpecker_ci_agent_.+', wantlist=True) | length > 0"
 
+- name: (Deprecation) Catch and report standalone Apache NiFi Registry variables
+  ansible.builtin.fail:
+    msg: |-
+      Standalone Apache NiFi Registry support has been removed from the playbook.
+
+      Before applying this update, migrate your versioned process groups on NiFi 2.x and back up their historical versions.
+      See `components/nifi/README.md#migrating-to-a-git-based-flow-registry-client` for the migration and `CHANGELOG.md#standalone-apache-nifi-registry-support-removed` for decommissioning.
+
+      After migration, remove the following variables from your inventory: {{ lookup('ansible.builtin.varnames', '^nifi_registry_.+', wantlist=True) | join(', ') }}
+  when: "lookup('ansible.builtin.varnames', '^nifi_registry_.+', wantlist=True) | length > 0"
+
 - name: (Deprecation) Catch and report KeyDB variables
   ansible.builtin.fail:
     msg: |-

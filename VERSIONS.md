@@ -171,7 +171,6 @@
 * Nextcloud: 35.0.3
 * Nginx: 1.31.7
 * Nifi: 2.12.0
-* Nifi Registry: 2.12.0
 * Nocdnbs: 2096249f93e591804b7188640858399a87fc4b49
 * Nodebb: 4.16.7
 * Nodered: 5.0.0
