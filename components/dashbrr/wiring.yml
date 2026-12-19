@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025, 2026 spatterlight
+# SPDX-FileCopyrightText: 2026 Suguru Hirahara
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+# The role enables itself by default. It stays disabled, unless enabled in your inventory.
+dashbrr_enabled: false
+
+dashbrr_identifier: "{{ mash_playbook_service_identifier_prefix }}dashbrr"
+
+dashbrr_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}dashbrr"
+
+dashbrr_uid: "{{ mash_playbook_uid }}"
+dashbrr_gid: "{{ mash_playbook_gid }}"
+
+dashbrr_systemd_required_services_list_auto: |
+  {{
+    ([postgres_identifier ~ '.service'] if postgres_enabled | default(false) and (dashbrr_database_hostname == postgres_connection_hostname or dashbrr_database_socket_enabled) and dashbrr_database_type == 'postgres' else [])
+  }}
+
+dashbrr_container_additional_networks_auto: |
+  {{
+    ([mash_playbook_reverse_proxyable_services_additional_network] if mash_playbook_reverse_proxyable_services_additional_network else [])
+    +
+    ([postgres_container_network] if postgres_enabled | default(false) and (dashbrr_database_hostname == postgres_connection_hostname and dashbrr_container_network != postgres_container_network and not dashbrr_database_socket_enabled) and dashbrr_database_type == 'postgres' else [])
+  }}
+
+dashbrr_container_labels_traefik_enabled: "{{ mash_playbook_traefik_labels_enabled }}"
+dashbrr_container_labels_traefik_docker_network: "{{ mash_playbook_reverse_proxyable_services_additional_network }}"
