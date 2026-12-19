@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2026 spatterlight
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+description: Rule-based cleanup of a media server's library
+docs:
+  name: Maintainerr
+  url: https://maintainerr.info/
+  section: foss
+activation_prefix: maintainerr_
+
+# Entries added to other components' lists, while those components are in use
+inject:
+  systemd_service_manager:
+    services:
+      - name: "{{ maintainerr_identifier }}.service"
+        priority: 2000
+        restart_necessary: "{{ maintainerr_restart_necessary | bool }}"
+        groups: [mash, maintainerr]
+        when: "{{ maintainerr_enabled }}"
