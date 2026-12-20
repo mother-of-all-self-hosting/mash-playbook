@@ -12,6 +12,8 @@ wazuh_identifier: "{{ mash_playbook_service_identifier_prefix }}wazuh"
 
 wazuh_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}wazuh"
 
+wazuh_architecture: "{{ mash_playbook_architecture }}"
+
 # wazuh_uid and wazuh_gid are intentionally not set here — they are
 # hardcoded upstream due to container requirements and are non-configurable.
 
