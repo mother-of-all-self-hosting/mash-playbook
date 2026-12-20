@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-17
+
+### The SSH role no longer looks for authorized keys in `/var/ssh/%u` by default
+
+If MASH manages your SSH server and an account's login key is available only in `/var/ssh/<username>`, move the key to that account's `~/.ssh/authorized_keys` before rerunning the playbook. If you intentionally manage a central key file, set `system_security_ssh_authorized_keys_file: '.ssh/authorized_keys /var/ssh/%u'` in your inventory before rerunning. The new configuration passes validation even when a key is available only at the old path. Verify a fresh login before closing your current SSH session.
+
 ## 2026-12-06
 
 ### Borgmatic uses the native MariaDB hook
