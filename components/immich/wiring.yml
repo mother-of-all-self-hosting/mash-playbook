@@ -12,6 +12,8 @@ immich_identifier: "{{ mash_playbook_service_identifier_prefix }}immich"
 
 immich_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}immich"
 
+immich_architecture: "{{ mash_playbook_architecture }}"
+
 immich_uid: "{{ mash_playbook_uid }}"
 immich_gid: "{{ mash_playbook_gid }}"
 
