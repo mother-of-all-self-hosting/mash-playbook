@@ -469,31 +469,27 @@ On the **Administration settings** / **Users** page (a URL of `/admin/users`):
 
 💡 If you had already uploaded some photos before doing this change, you will need to re-run the **Storage Template Migration** job from the **Jobs** menu to apply the new storage label to your existing photos.
 
-#### Disabling database dumps
+#### Database dumps
 
-By default, Immich configures nightly (at 2am) [automatic database dumps](https://immich.app/docs/administration/backup-and-restore/#automatic-database-dumps).
+By default, Immich creates nightly (at 2am) [automatic database backups](https://docs.immich.app/administration/backup-and-restore/#automatic-database-backups) in the `backups` directory of its data path. You can adjust or disable them in the **Administration** settings / **Settings** (a URL of `/admin/system-settings`) / **Database Dump Settings**.
 
-**We recommend disabling this**, because:
+These contain only the database (not your photos and videos) and are stored on the same server, so we still recommend that you **build your own comprehensive backup strategy**.
 
-- MASH passes non-superuser Postgres database credentials to Immich, so **the backup process fails anyway**
+💡 When building scripts for backing up your server, you can use the `/mash/immich-postgres/bin/dump-all <path-to-output-directory>` script to dump the [Postgres](../postgres/README.md) database. Invoking it will place a `latest-dump.sql.zst` file in the specified directory.
 
-  The [Without superuser permission](https://immich.app/docs/administration/postgres-standalone#without-superuser-permission) section of the [Pre-existing Postgres](https://immich.app/docs/administration/postgres-standalone) documentation for Immich says:
+[Restoring](https://docs.immich.app/administration/backup-and-restore/#restore-from-settings) one of Immich's own backups (not a `dump-all` dump) from its UI requires superuser permission, which MASH doesn't grant to Immich's database user. Only restore backups you trust. Grant the permission before restoring:
 
-  > Currently, automated backups require superuser permission due to the usage of `pg_dumpall`.
+```sh
+/mash/immich-postgres/bin/cli-non-interactive -c 'ALTER ROLE immich SUPERUSER;'
+```
 
-  This is correct. Immich's attempts to create a database dump result in the following error log messages:
+Revoke it afterwards, even if the restore fails or you cancel it:
 
-  ```txt
-  ERROR [Microservices:Backup failed with code 1] Database Backup Failure
-  ERROR [Microservices:BackupService] Gzip exited with code 0 but pgdump exited with 1
-  ERROR [Microservices:{}] Unable to run job handler (DatabaseBackup): Backup failed with code 1
-  ```
+```sh
+/mash/immich-postgres/bin/cli-non-interactive -c 'ALTER ROLE immich NOSUPERUSER;'
+```
 
-  To disable database dumps, go to the **Administration** settings / **Settings** (a URL of `/admin/system-settings`) / **Database Dump Settings** and **disable** the **Enable database dumps** option.
-
-- we recommend that you **build your own comprehensive backup strategy**
-
-  💡 When building scripts for backing up your server, you can use the `/mash/immich-postgres/bin/dump-all <path-to-output-directory>` script to dump the [Postgres](../postgres/README.md) database. Invoking it will place a `latest-dump.sql.zst` file in the specified directory.
+If Immich stays in maintenance mode after a failed restore, use the **End maintenance mode** button.
 
 #### Adjusting Machine Learning settings
 
