@@ -70,7 +70,7 @@
     {
       "description": "Disable Git tag updates from progressiv.radicle.garden",
       "matchDatasources": ["git-tags"],
-      "matchSourceUrls": ["https://progressiv.radicle.garden/**"],
+      "matchPackageNames": ["https://progressiv.radicle.garden/**"],
       "enabled": false
     },
     {
