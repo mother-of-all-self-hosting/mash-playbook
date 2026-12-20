@@ -12,6 +12,8 @@ obfs4_bridge_identifier: "{{ mash_playbook_service_identifier_prefix }}obfs4-bri
 
 obfs4_bridge_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}obfs4-bridge"
 
+obfs4_bridge_architecture: "{{ mash_playbook_architecture }}"
+
 # Runs as root
 obfs4_bridge_uid: "0"
 obfs4_bridge_gid: "0"
