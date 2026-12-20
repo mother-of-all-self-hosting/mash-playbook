@@ -11,6 +11,8 @@ oauth2_proxy_identifier: "{{ mash_playbook_service_identifier_prefix }}oauth2-pr
 
 oauth2_proxy_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}oauth2-proxy"
 
+oauth2_proxy_architecture: "{{ mash_playbook_architecture }}"
+
 oauth2_proxy_uid: "{{ mash_playbook_uid }}"
 oauth2_proxy_gid: "{{ mash_playbook_gid }}"
 
