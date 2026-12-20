@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://progressiv.radicle.garden/z2LGSfc7ziSKvErzZAQdTyTQ4sJcs.git
-  version: v26.7.1-1
+  version: v26.8.0-0
   name: papra
