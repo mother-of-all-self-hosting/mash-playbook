@@ -28,6 +28,16 @@ Keep service docs (`components/<role>/README.md`) focused on current configurati
 Do not use service pages as another changelog for role releases.
 Correct stale playbook examples, but leave role-specific option details in the role's documentation.
 
+When a `component.yml` field becomes required or validated, update the example in
+[developer documentation](docs/developer-documentation.md) and the error message in `bin/optimize.py`.
+Do not add contributor steps for it here or in the developer documentation.
+The `check-components` pre-commit hook reports what is missing.
+
+To warn the operator from a role or component, append to `devture_playbook_runtime_messages_list`
+with `set_fact`, as the `postgres` role does.
+Do not use `ansible.builtin.debug`, since its output gets lost mid-run.
+The `playbook_runtime_messages` role shows all runtime messages together at the end of the run.
+
 ## Changelog
 
 Use `CHANGELOG.md` for removed services, shared playbook behavior changes, or role bumps where
