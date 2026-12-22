@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-sonarr.git
-  version: v4.0.20-16
+  version: v4.0.20-17
   name: sonarr
