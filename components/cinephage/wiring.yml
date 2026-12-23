@@ -22,3 +22,5 @@ cinephage_container_additional_networks_auto: |
 
 cinephage_container_labels_traefik_enabled: "{{ mash_playbook_traefik_labels_enabled }}"
 cinephage_container_labels_traefik_docker_network: "{{ mash_playbook_reverse_proxyable_services_additional_network }}"
+
+cinephage_environment_variables_better_auth_secret: "{{ (mash_playbook_generic_secret_key + ':secret.cinephage') | hash('sha512') | to_uuid }}"

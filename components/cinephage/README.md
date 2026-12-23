@@ -62,14 +62,6 @@ cinephage_hostname: cinephage.example.com
 
 **Note**: hosting Cinephage under a subpath (by configuring the `cinephage_path_prefix` variable) does not seem to be possible due to Cinephage's technical limitations.
 
-### Set a random string
-
-You also need to set a random string to the variable as below by adding the following configuration to your `vars.yml` file. The value can be generated with `pwgen -s 64 1` or in another way.
-
-```yaml
-cinephage_environment_variables_better_auth_secret: YOUR_SECRET_KEY_HERE
-```
-
 ### Mounting your media library and downloads
 
 To give Cinephage access to your media library and downloads, mount them into its container with `cinephage_container_additional_volumes_custom`. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-cinephage/blob/main/docs/configuring-cinephage.md#mounting-additional-data-directories-optional) on the role's documentation for details.
