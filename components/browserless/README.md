@@ -64,6 +64,9 @@ browserless_enabled: true
 
 By default, the Browserless instance is not exposed externally, as it is mainly intended to be used in the internal network.
 
+>[!WARNING]
+> Configure authentication before exposing Browserless publicly. By default, anyone who can reach the instance can use its API. Follow the role's guidance for [Browserless token authentication](https://github.com/mother-of-all-self-hosting/ansible-role-browserless/blob/main/docs/configuring-browserless.md#requiring-a-token-recommended) or [Traefik basic authentication](https://github.com/mother-of-all-self-hosting/ansible-role-browserless/blob/main/docs/configuring-browserless.md#exposing-the-instance-optional).
+
 To expose it publicly, add the following configuration to your `vars.yml` file (adapt to your needs):
 
 ```yaml
