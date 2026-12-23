@@ -37,9 +37,9 @@ For details about configuring the [Ansible role for Prometheus Nginx Exporter](h
 
 This service requires the following other services:
 
-- [Nginx](../nginx/README.md), or another Nginx server — Web server whose `stub_status` page the exporter reads
 - [Prometheus](../prometheus/README.md) — Metrics collection and alerting monitoring solution
 - (optional) [Grafana](../grafana/README.md) — Web-based tool for visualizing your Prometheus metrics (time-series)
+- (optional) [Nginx](../nginx/README.md) — Web server whose metrics the exporter reads, unless you set another one
 - (optional) [Traefik](../traefik/README.md) — Reverse-proxy server for exposing Prometheus Nginx Exporter
 
 ## Configuration
@@ -62,9 +62,19 @@ prometheus_nginx_exporter_enabled: true
 ########################################################################
 ```
 
-### Serving the `stub_status` page
+### Set the Nginx server to read from
 
-If [Nginx](../nginx/README.md) is enabled as well, the playbook wires the exporter to it automatically: the exporter joins Nginx's container network, starting the exporter starts Nginx too, and it reads `http://mash-nginx:8081/stub_status`.
+The exporter reads the metrics of an Nginx server from its `stub_status` page. To set the page's URL, add the following configuration to your `vars.yml` file (adapt to your needs):
+
+```yaml
+prometheus_nginx_exporter_nginx_scrape_uri: https://nginx.example.com/stub_status
+```
+
+The Nginx server needs to serve the page at that URL. Since anyone who can reach the page can read it by default, it is recommended to [allow access](https://nginx.org/en/docs/http/ngx_http_access_module.html) only from the exporter's server.
+
+#### Using the Nginx installed by the playbook
+
+If [Nginx](../nginx/README.md) is enabled as well, you do not need to set the URL, as the playbook wires the exporter to it automatically: the exporter joins Nginx's container network, starting the exporter starts Nginx too, and it reads `http://mash-nginx:8081/stub_status`.
 
 Nginx does not serve that page by default. To make it serve the page in a server of its own, which Traefik does not expose, add the following configuration to your `vars.yml` file:
 
@@ -80,8 +90,6 @@ nginx_configuration_extension: |
 ```
 
 If `nginx_configuration_extension` is already set in your `vars.yml` file, add the `server` block to its value instead, as setting the variable a second time replaces the first value.
-
-To read the metrics of another Nginx server instead, refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-prometheus-nginx-exporter/blob/main/docs/configuring-prometheus-nginx-exporter.md#set-the-uri-to-scrape) on the role's documentation.
 
 ## Usage
 
