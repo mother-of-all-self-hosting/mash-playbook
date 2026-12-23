@@ -20,7 +20,7 @@
         pkgs = import nixpkgs {
           inherit system;
         };
-        agru = pkgs.buildGo126Module {
+        agru = pkgs.buildGo126Module rec {
           pname = "agru";
           version = "0.3.0";
           src = agru-src;
