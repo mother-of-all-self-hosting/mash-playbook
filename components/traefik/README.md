@@ -92,9 +92,9 @@ traefik_dashboard_basicauth_enabled: true
 traefik_dashboard_basicauth_htpasswd: "YOUR_USERNAME_HERE:$apr1$..."
 ```
 
-Generate the `traefik_dashboard_basicauth_htpasswd` value on your local machine with a command like `htpasswd -nb YOUR_USERNAME_HERE YOUR_PASSWORD_HERE`.
+Run `htpasswd -n YOUR_USERNAME_HERE` on your local machine, enter the password when prompted, and copy the output to `traefik_dashboard_basicauth_htpasswd`.
 
-The role also supports the legacy `traefik_dashboard_basicauth_user` / `traefik_dashboard_basicauth_password` convenience variables, but that path depends on the `passlib` Python library on the Ansible controller, may be affected by passlib/bcrypt compatibility issues (see: <https://foss.heptapod.net/python-libs/passlib/-/issues/196>), and produces non-deterministic hashes which can trigger unnecessary Ansible changes.
+If you previously configured `traefik_dashboard_basicauth_user` and `traefik_dashboard_basicauth_password`, generate an entry as shown above using the same username and password. Store it as `traefik_dashboard_basicauth_htpasswd` in your inventory and remove the two legacy settings before rerunning the playbook with the [Ansible Docker image](../../docs/ansible.md#using-ansible-via-docker). The role needs Passlib on the Ansible controller to generate an entry from the legacy settings, and the image no longer includes it.
 
 > [!WARNING]
 > Enabling the dashboard on a hostname you use for something else (like `mash.example.com` in the configuration above) may cause conflicts. Enabling the Traefik Dashboard makes Traefik capture all `/dashboard` and `/api` requests and forward them to itself. If any of the services hosted on the same hostname requires any of these 2 URL prefixes, you will experience problems.

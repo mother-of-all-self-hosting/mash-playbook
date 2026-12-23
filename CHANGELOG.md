@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-23
+
+### The Ansible Docker image no longer includes Passlib
+
+If you run the playbook with the documented Docker image and configure Traefik Dashboard Basic authentication with `traefik_dashboard_basicauth_user` and `traefik_dashboard_basicauth_password`, [switch to a pre-generated htpasswd entry](components/traefik/README.md#enable-traefik-dashboard) before rerunning the playbook. The role accepts the legacy settings during validation, then fails when it tries to generate the entry on the controller.
+
 ## 2026-12-17
 
 ### The SSH role no longer looks for authorized keys in `/var/ssh/%u` by default

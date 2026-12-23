@@ -60,6 +60,8 @@ This ensures that:
 - you're using a very recent Ansible version, which is less likely to be incompatible with the playbook
 - you also get access to the [agru](https://github.com/etkecc/agru) tool for quicker Ansible role installation (when running `just roles`) compared to `ansible-galaxy`
 
+The image omits Passlib. For Traefik Dashboard Basic authentication, [configure a pre-generated credential entry](../components/traefik/README.md#enable-traefik-dashboard).
+
 You can either [run Ansible in a container on the server itself](#running-ansible-in-a-container-on-the-server-itself) or [run Ansible in a container on another computer (not the server)](#running-ansible-in-a-container-on-another-computer-not-the-server).
 
 ### Running Ansible in a container on the server itself
