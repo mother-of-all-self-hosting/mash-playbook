@@ -66,6 +66,8 @@ gitlab_hostname: gitlab.example.com
 
 If [Postgres](../postgres/README.md) and [exim-relay](../exim_relay/README.md) are enabled on the playbook, GitLab is wired to them automatically. The playbook also creates the `amcheck` extension which GitLab requires in its database.
 
+When GitLab uses the playbook-managed Postgres server, the playbook limits new installations and major upgrades of that server to versions supported by GitLab. An existing server stays on its current major version during a regular install. If it already runs a newer major version than GitLab supports, follow the role's [Postgres compatibility guidance](https://github.com/mother-of-all-self-hosting/ansible-role-gitlab/blob/main/docs/configuring-gitlab.md#matching-the-postgres-version) before relying on GitLab backups. Use a separate migration procedure for downgrades.
+
 GitLab asks for a Postgres server allowing at least 400 connections (200 by default). As this setting applies to the whole Postgres server, the playbook does not raise it on its own. To raise it, add the following configuration to your `vars.yml` file:
 
 ```yaml

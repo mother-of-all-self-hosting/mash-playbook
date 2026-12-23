@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-23
+
+### GitLab limits the shared PostgreSQL server to supported versions
+
+When GitLab uses the MASH-managed PostgreSQL server, new installations and explicit major upgrades of that server are limited to PostgreSQL 17 and 18. Check that any `postgres_allowed_versions_custom` restriction permits at least one of those versions.
+
+Existing PostgreSQL 19 clusters stay on 19 during a regular install, and GitLab's bundled backup client cannot dump them. If GitLab uses such a cluster, arrange backups with a compatible PostgreSQL client and plan a migration to a GitLab-supported server. Use a separate migration procedure for downgrades, since `upgrade-postgres` can attempt to recreate the cluster on the lower eligible major version. See the [GitLab role's PostgreSQL guidance](https://github.com/mother-of-all-self-hosting/ansible-role-gitlab/blob/v19.7.0-3/docs/configuring-gitlab.md#matching-the-postgres-version).
+
 ## 2026-12-17
 
 ### The SSH role no longer looks for authorized keys in `/var/ssh/%u` by default
