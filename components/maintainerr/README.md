@@ -23,7 +23,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 The playbook can install and configure [Maintainerr](https://maintainerr.info/) for you.
 
-Maintainerr keeps the library of a media server such as [Plex Media Server](../plex/README.md) or [Jellyfin](../jellyfin/README.md) tidy. It matches media against rules built from what the media server, the "* Arr" applications, [Seerr](../seerr/README.md) and [Tautulli](../tautulli/README.md) know about it, shows the matches in a "Leaving soon" collection, and then removes them.
+Maintainerr cleans up the library of a media server such as [Plex Media Server](../plex/README.md) or [Jellyfin](../jellyfin/README.md), removing media which matches the rules you set.
 
 See the project's [documentation](https://docs.maintainerr.info/) to learn what Maintainerr does and why it might be useful to you.
 
