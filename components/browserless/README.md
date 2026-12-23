@@ -13,7 +13,7 @@ SPDX-FileCopyrightText: 2023 Felix Stupp
 SPDX-FileCopyrightText: 2023 Julian-Samuel Gebühr
 SPDX-FileCopyrightText: 2023 Pierre 'McFly' Marty
 SPDX-FileCopyrightText: 2024 Tiz
-SPDX-FileCopyrightText: 2024, 2025 Suguru Hirahara
+SPDX-FileCopyrightText: 2024-2026 Suguru Hirahara
 
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
@@ -72,6 +72,8 @@ browserless_hostname: "browserless.example.com"
 ```
 
 **Note**: hosting Browserless under a subpath (by configuring the `browserless_path_prefix` variable) does not seem to be possible due to Browserless's technical limitations.
+
+Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-browserless/blob/main/docs/configuring-browserless.md#configuring-http-basic-authentication) on the role's documentation for details about other settings such as the one for configuring HTTP Basic authentication.
 
 ## Usage
 
