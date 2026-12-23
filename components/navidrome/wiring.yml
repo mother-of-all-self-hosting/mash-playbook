@@ -12,6 +12,8 @@ navidrome_identifier: "{{ mash_playbook_service_identifier_prefix }}navidrome"
 
 navidrome_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}navidrome"
 
+navidrome_architecture: "{{ mash_playbook_architecture }}"
+
 navidrome_uid: "{{ mash_playbook_uid }}"
 navidrome_gid: "{{ mash_playbook_gid }}"
 
