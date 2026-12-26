@@ -20,7 +20,7 @@
 * Atuin: 18.24.6
 * Audiobookshelf: 2.37.2
 * Authelia: 4.39.28
-* Authentik: 2026.8.5
+* Authentik: 2026.11.1
 * Autobrr: v1.90.0
 * Barassistant Saltrim: 5.10.1
 * Barassistant Server: 6.11.1
