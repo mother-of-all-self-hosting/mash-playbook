@@ -64,4 +64,5 @@ See [this section](https://github.com/mother-of-all-self-hosting/ansible-role-ng
 
 ## Related services
 
+- [Prometheus Nginx Exporter](../prometheus_nginx_exporter/README.md) — An Nginx metric exporter for Prometheus
 - [Static Web Server](../static_web_server/README.md) — Web server for static file-serving
