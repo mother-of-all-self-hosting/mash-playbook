@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025, 2026 spatterlight
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+description: A dashboard for the services of a media stack
+docs:
+  name: Dashbrr
+  url: https://github.com/autobrr/dashbrr
+  section: foss
+activation_prefix: dashbrr_
+
+# Entries added to other components' lists, while those components are in use
+inject:
+  systemd_service_manager:
+    services:
+      - name: "{{ dashbrr_identifier }}.service"
+        priority: 2000
+        restart_necessary: "{{ dashbrr_restart_necessary | bool }}"
+        groups: [mash, dashbrr]
+        when: "{{ dashbrr_enabled }}"
+  postgres:
+    managed_databases:
+      - name: "{{ dashbrr_database_name }}"
+        username: "{{ dashbrr_database_username }}"
+        password: "{{ dashbrr_database_password }}"
+        when: "{{ dashbrr_enabled and (dashbrr_database_hostname == postgres_connection_hostname or dashbrr_database_socket_enabled) and dashbrr_database_type == 'postgres' }}"
