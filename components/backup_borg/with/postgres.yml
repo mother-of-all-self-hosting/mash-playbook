@@ -6,6 +6,8 @@
 
 ---
 
+backup_borg_container_network_deletion_enabled: "{{ backup_borg_container_network != postgres_container_network }}"
+
 backup_borg_postgresql_databases_hostname: "{{ postgres_connection_hostname if postgres_enabled else '' }}"
 backup_borg_postgresql_databases_port: "{{ postgres_connection_port if postgres_enabled else '5432' }}"
 backup_borg_postgresql_databases_username: "{{ postgres_connection_username if postgres_enabled else '' }}"
