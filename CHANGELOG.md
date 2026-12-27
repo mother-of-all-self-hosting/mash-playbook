@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27
+
+### Vaultwarden now takes the admin token from your inventory on installation
+
+If you saved a token through Vaultwarden's `/admin` page, set `vaultwarden_config_admin_token` in your `vars.yml` to the token you want to use before rerunning the playbook. Installation removes the token from `config.json` and restarts Vaultwarden when the file changes. The inventory value then takes effect. If you leave it unset, the default configuration disables `/admin` without a validation warning.
+
 ## 2026-12-17
 
 ### The SSH role no longer looks for authorized keys in `/var/ssh/%u` by default
