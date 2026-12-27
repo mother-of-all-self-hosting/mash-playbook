@@ -154,7 +154,7 @@ Adding the configuration below makes it possible for the Syncthing service to sy
 
 # Other Syncthing configuration …
 
-syncthing_container_additional_volumes:
+syncthing_container_additional_volumes_custom:
   - type: bind
     src: "{{ mash_playbook_base_path }}/storage/polaris"
     dst: /polaris
