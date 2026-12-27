@@ -26,7 +26,7 @@ inject:
       - name: "{{ mumble_database_name }}"
         username: "{{ mumble_database_mysql_username }}"
         password: "{{ mumble_database_mysql_password }}"
-        when: "{{ mumble_enabled and mumble_database_mysql_hostname == mariadb_connection_hostname and mumble_database_type == 'mysql' }}"
+        when: "{{ mumble_enabled and (mumble_database_mysql_hostname == mariadb_connection_hostname or mumble_database_mysql_socket_enabled) and mumble_database_type == 'mysql' }}"
   postgres:
     managed_databases:
       - name: "{{ mumble_database_name }}"

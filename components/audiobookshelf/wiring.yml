@@ -24,7 +24,7 @@ audiobookshelf_systemd_wanted_services_list_auto: |
 
 audiobookshelf_container_additional_networks_auto: |
   {{
-    ([apprise_container_network] if apprise_enabled | default(false) and changedetection_container_network != apprise_container_network else [])
+    ([apprise_container_network] if apprise_enabled | default(false) and audiobookshelf_container_network != apprise_container_network else [])
     +
     ([exim_relay_container_network] if exim_relay_enabled | default(false) and audiobookshelf_container_network != exim_relay_container_network else [])
     +

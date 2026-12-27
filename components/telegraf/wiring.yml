@@ -20,5 +20,5 @@ telegraf_gid: "{{ mash_playbook_gid }}"
 
 telegraf_systemd_required_services_list_auto: |
   {{
-    ([(influxdb_identifier + '.service')] if influxdb_enabled else [])
+    ([(influxdb_identifier + '.service')] if influxdb_enabled | default(false) else [])
   }}
