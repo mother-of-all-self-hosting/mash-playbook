@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-wetty.git
-  version: v5.1.1-1
+  version: v5.1.1-2
   name: wetty
