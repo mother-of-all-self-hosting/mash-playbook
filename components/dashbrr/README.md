@@ -41,7 +41,7 @@ This service requires the following other services:
 
 ## Configuration
 
-To enable this service, add the following configuration to your `vars.yml` file and re-run the [installation](../../docs/installing.md) process:
+To enable this service, add the following configuration to your `vars.yml` file:
 
 ```yaml
 ########################################################################
@@ -66,20 +66,25 @@ dashbrr_path_prefix: /dashbrr
 
 Dashbrr can use either Postgres or SQLite, and you need to choose one. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-dashbrr/blob/main/docs/configuring-dashbrr.md#specify-database) on the role's documentation for details.
 
+### Create the first account
+
+Until Dashbrr has a user, anyone who can reach it can register and claim the instance.
+For a public deployment, create your account before starting Dashbrr.
+
+1. Run `just run-tags install-all` to install Dashbrr and its dependencies without starting Dashbrr.
+2. On the server, follow the role's [first-account instructions](https://github.com/mother-of-all-self-hosting/ansible-role-dashbrr/blob/main/docs/configuring-dashbrr.md#create-the-first-account-promptly) to run the `user create` command.
+   If you use Postgres, follow the instructions there for mounting the socket or joining the database network.
+3. Run `just start-all` on a new server or if step 1 also updated other services. Otherwise, run `just start-group dashbrr`.
+
+If only you can reach Dashbrr, you can follow the usual [installation](../../docs/installing.md) process and register the first account in your browser.
+
 ## Usage
 
-After running the command for installation, the Dashbrr instance becomes available at the URL specified with `dashbrr_hostname` and `dashbrr_path_prefix`. With the configuration above, the service is hosted at `https://mash.example.com/dashbrr`.
-
-To get started, open the URL with a web browser to create an account.
-
->[!IMPORTANT]
-> Until it has a user, Dashbrr lets whoever opens it first create the account that owns the instance, so it is recommended to create yours immediately after the installation. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-dashbrr/blob/main/docs/configuring-dashbrr.md#create-the-first-account-promptly) on the role's documentation for how to create it before the service becomes reachable.
->
-> If Dashbrr uses the Postgres instance installed by the playbook, run the playbook with `--tags=setup-postgres,setup-dashbrr` instead of `--tags=setup-dashbrr` before creating the account that way, as Dashbrr's database is created by Postgres's setup.
+With the configuration above, open `https://mash.example.com/dashbrr` and sign in.
 
 ### Adding services
 
-Dashbrr shares the container network of Traefik with the other services installed by the playbook, so it can reach them by container name, such as `http://mash-autobrr:7474`, `http://mash-sonarr:8989` or `http://mash-plex:32400`. If a path prefix is set for Sonarr, Radarr, Lidarr, Prowlarr, Tautulli or qui, append it to its URL, as they serve under it themselves. Autobrr, Plex, Jellyfin and Seerr are reached without theirs, as Traefik removes it before passing requests on.
+Dashbrr shares the container network of Traefik with the other services installed by the playbook, so it can reach them by container name, such as `http://mash-autobrr:7474`, `http://mash-sonarr:8989` or `http://mash-plex:32400`. If a path prefix is set for Sonarr, Radarr, Lidarr, Prowlarr or qui, append it to its URL, as they serve under it themselves. Autobrr, Plex, Jellyfin and Seerr are reached without theirs, as Traefik removes it before passing requests on.
 
 These URLs only work inside the container network, so also set each service's "Access URL" to its public address, such as `https://mash.example.com/sonarr`. Otherwise the links on the dashboard point at the container URL, which your web browser cannot open.
 
