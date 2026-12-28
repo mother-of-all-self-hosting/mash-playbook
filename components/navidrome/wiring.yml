@@ -24,8 +24,8 @@ navidrome_container_additional_networks_auto: |
 
 navidrome_container_labels_traefik_enabled: "{{ mash_playbook_traefik_labels_enabled }}"
 navidrome_container_labels_traefik_docker_network: "{{ mash_playbook_reverse_proxyable_services_additional_network }}"
-navidrome_container_labels_traefik_compression_middleware_enabled: "{{ mash_playbook_reverse_proxy_traefik_middleware_compession_enabled }}"
-navidrome_container_labels_traefik_compression_middleware_name: "{{ mash_playbook_reverse_proxy_traefik_middleware_compession_name if mash_playbook_reverse_proxy_traefik_middleware_compession_enabled else '' }}"
+navidrome_container_labels_traefik_middleware_compression_enabled: "{{ mash_playbook_reverse_proxy_traefik_middleware_compession_enabled }}"
+navidrome_container_labels_traefik_middleware_compression_name: "{{ mash_playbook_reverse_proxy_traefik_middleware_compession_name if mash_playbook_reverse_proxy_traefik_middleware_compession_enabled else '' }}"
 
 navidrome_container_labels_traefik_metrics_enabled: "{{ navidrome_environment_variable_nd_prometheus_enabled and mash_playbook_metrics_exposure_enabled }}"
 navidrome_container_labels_traefik_metrics_hostname: "{{ mash_playbook_metrics_exposure_hostname }}"
