@@ -160,6 +160,7 @@ Below is an exhaustive list of the free and open-source software for self-hostin
 | [MailCatcher](http://mailcatcher.me/) | SMTP server which catches messages and shows them in a web UI | [Link](../components/mailcatcher/README.md) |
 | [MailCrab](https://github.com/tweedegolf/mailcrab) | SMTP test server for development | [Link](../components/mailcrab/README.md) |
 | [Mailpit](https://mailpit.axllent.org/) | Email testing tool & API | [Link](../components/mailpit/README.md) |
+| [Maintainerr](https://maintainerr.info/) | Rule-based cleanup of a media server's library | [Link](../components/maintainerr/README.md) |
 | [MariaDB](https://mariadb.org/) | Relational database server, a fork of MySQL | [Link](../components/mariadb/README.md) |
 | [Matomo](https://matomo.org/) | Web analytics platform | [Link](../components/matomo/README.md) |
 | [Matrix Rooms Search API](https://github.com/etkecc/mrs) | A fully-featured, standalone, Matrix rooms search service | [Link](../components/mrs/README.md) |
