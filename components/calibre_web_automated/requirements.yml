@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://progressiv.radicle.garden/zSfEaojv4NnFnivPm248Lx123CNe.git
-  version: v4.0.8-1
+  version: v4.0.8-2
   name: calibre_web_automated
