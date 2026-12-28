@@ -40,7 +40,7 @@ This service requires the following other services:
 
 ## Configuration
 
-To enable this service, add the following configuration to your `vars.yml` file and re-run the [installation](../../docs/installing.md) process:
+To enable this service, add the following configuration to your `vars.yml` file:
 
 ```yaml
 ########################################################################
@@ -65,14 +65,41 @@ holyarrs_path_prefix: /holyarrs
 
 To give HolyArrs access to your media library and downloads, mount them into its container with `holyarrs_container_additional_volumes_custom`. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-holyarrs/blob/main/docs/configuring-holyarrs.md#mounting-additional-data-directories-optional) on the role's documentation for details.
 
+### Create the owner account at startup
+
+Anyone who can reach a fresh HolyArrs instance can create its owner account.
+If the hostname is public, configure HolyArrs to create the account at startup before you install it.
+
+On a new server, the user who runs HolyArrs does not exist yet. Create it first by running `just run-tags setup-system-user`.
+
+On the server, create a file containing the owner password.
+Use at least eight characters, give ownership of the file to the user who runs HolyArrs (`mash` by default), and set its permissions to `0600`.
+
+Add the following to `vars.yml` and replace the example host path with the path to your password file.
+If you already set either variable, add these entries to its existing value.
+
+```yaml
+holyarrs_container_additional_volumes_custom:
+  - type: bind
+    src: /path/on/the/host/holyarrs-owner-password
+    dst: /run/secrets/holyarrs_owner
+    options: readonly
+
+holyarrs_environment_variables_additional_variables: |
+  HOLYARRS_OWNER_NAME=admin
+  HOLYARRS_OWNER_PASSWORD_FILE=/run/secrets/holyarrs_owner
+```
+
+See the [HolyArrs first-run documentation](https://docs.holyarrs.com/start/first-run/#start-without-the-wizard) for details.
+Then run the [installation](../../docs/installing.md).
+
+HolyArrs reads the file only while there is no owner, but the container needs it to exist at every start.
+To delete it after the first start, remove these entries from `vars.yml` and re-run the installation first.
+
 ## Usage
 
-After running the command for installation, the HolyArrs instance becomes available at the URL specified with `holyarrs_hostname` and `holyarrs_path_prefix`. With the configuration above, the service is hosted at `https://mash.example.com/holyarrs`.
-
-To get started, open the URL with a web browser to create the owner account.
-
->[!IMPORTANT]
-> HolyArrs makes whoever opens it first its owner, so it is recommended to create the account immediately after the installation. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-holyarrs/blob/main/docs/configuring-holyarrs.md#create-the-first-account-promptly) on the role's documentation for how to put it behind HTTP Basic authentication until then.
+With the configuration above, open `https://mash.example.com/holyarrs` and sign in as the owner.
+If you skipped owner creation at startup on a private host, create the owner account in the browser.
 
 ### Connecting to other services
 
