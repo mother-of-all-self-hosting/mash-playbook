@@ -40,7 +40,7 @@ This service requires the following other services:
 
 ## Configuration
 
-To enable this service, add the following configuration to your `vars.yml` file and re-run the [installation](../../docs/installing.md) process:
+To enable this service, add the following configuration to your `vars.yml` file:
 
 ```yaml
 ########################################################################
@@ -65,7 +65,7 @@ maintainerr_hostname: maintainerr.example.com
 
 ### Configuring HTTP Basic authentication
 
-Since there does not exist an authentication system on the web interface, the HTTP Basic authentication on Traefik is enabled for the web interface by default, considering the nature of the service. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-maintainerr/blob/main/docs/configuring-maintainerr.md#configuring-http-basic-authentication) on the role's documentation for details about how to set it up.
+Maintainerr's web interface has no built-in authentication, so the role enables HTTP Basic authentication through Traefik by default. With this default, set `maintainerr_container_labels_traefik_middleware_basic_auth_users` before running the [installation](../../docs/installing.md). Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-maintainerr/blob/main/docs/configuring-maintainerr.md#configuring-http-basic-authentication) on the role's documentation for details about how to set it up.
 
 ### Connecting to Plex Media Server or Jellyfin
 
