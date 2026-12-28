@@ -73,6 +73,7 @@ Below is an exhaustive list of the free and open-source software for self-hostin
 | [CouchDB](https://couchdb.apache.org/) | Document-oriented NoSQL database which uses JSON to store data | [Link](../components/couchdb/README.md) |
 | [CryptPad](https://cryptpad.org/) | End-to-end encrypted collaborative office suite | [Link](../components/cryptpad/README.md) |
 | [CyberChef](https://github.com/gchq/CyberChef) | Web app for encryption, encoding, compression and data analysis | [Link](../components/cyberchef/README.md) |
+| [Dashbrr](https://github.com/autobrr/dashbrr) | A dashboard for the services of a media stack | [Link](../components/dashbrr/README.md) |
 | [Databasus](https://databasus.com/) | PostgreSQL, MySQL, MariaDB, and MongoDB database backup | [Link](../components/databasus/README.md) |
 | [ddclient](https://ddclient.net/) | Dynamic DNS entries updater | [Link](../components/ddclient/README.md) |
 | [Distribution Registry](https://github.com/distribution/distribution/) | Container image distribution registry | [Link](../components/docker_registry/README.md) |
