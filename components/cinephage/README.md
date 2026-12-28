@@ -40,7 +40,7 @@ This service requires the following other services:
 
 ## Configuration
 
-To enable this service, add the following configuration to your `vars.yml` file and re-run the [installation](../../docs/installing.md) process:
+To enable this service, add the following configuration to your `vars.yml` file:
 
 ```yaml
 ########################################################################
@@ -60,20 +60,54 @@ cinephage_hostname: cinephage.example.com
 ########################################################################
 ```
 
-**Note**: hosting Cinephage under a subpath (by configuring the `cinephage_path_prefix` variable) does not seem to be possible due to Cinephage's technical limitations.
+Give Cinephage a dedicated hostname. The role serves it at the root of that hostname.
 
 ### Mounting your media library and downloads
 
 To give Cinephage access to your media library and downloads, mount them into its container with `cinephage_container_additional_volumes_custom`. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-cinephage/blob/main/docs/configuring-cinephage.md#mounting-additional-data-directories-optional) on the role's documentation for details.
 
+### Protect the first-run setup
+
+Cinephage lets anyone who can reach the setup wizard create the first administrator account.
+For a public hostname, enable temporary HTTP Basic authentication on the Traefik route before installing Cinephage:
+
+```yaml
+cinephage_container_labels_traefik_middleware_basic_auth_enabled: true
+cinephage_container_labels_traefik_middleware_basic_auth_users: YOUR_HTPASSWD_LINE_HERE
+```
+
+Replace the placeholder with an `htpasswd` entry. See the role's [first-account instructions](https://github.com/mother-of-all-self-hosting/ansible-role-cinephage/blob/main/docs/configuring-cinephage.md#create-the-first-account-promptly).
+Keep any direct container port or alternate route private until you have created the administrator.
+
 ## Usage
 
-After running the command for installation, the Cinephage instance becomes available at the URL specified with `cinephage_hostname`. With the configuration above, the service is hosted at `https://cinephage.example.com`.
+Run the [installation](../../docs/installing.md), then open `https://cinephage.example.com` and create the administrator in the setup wizard.
+If you enabled temporary Basic Auth, remove the two Basic Auth settings from `vars.yml` after creating the administrator and run the installation again.
 
-To get started, open the URL with a web browser to create the owner account.
+### Keep login rate limits per client
 
->[!IMPORTANT]
-> Cinephage serves an unauthenticated setup page until its first account exists, so it is recommended to create the account immediately after the installation. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-cinephage/blob/main/docs/configuring-cinephage.md#create-the-first-account-promptly) on the role's documentation for how to put it behind HTTP Basic authentication until then.
+By default, Cinephage treats requests through Traefik as coming from one address, so all visitors share the same login rate limit.
+Set `TRUSTED_PROXY_ADDRESSES` to include Traefik's address on the shared container network.
+Once Traefik is running, look up its address on the server:
+
+```sh
+docker inspect --format '{{ (index .NetworkSettings.Networks "traefik").IPAddress }}' mash-traefik
+```
+
+Adjust the names if you changed the network or the service prefix.
+Docker may assign a different address when Traefik restarts. Check it again then, update the setting and re-run the installation.
+
+Add the following to `vars.yml`, or add the line to your existing `cinephage_environment_variables_additional_variables` value.
+Replace `192.0.2.10/32` with Traefik's address as a single-address CIDR.
+Keep the loopback entries because this setting replaces the defaults.
+
+```yaml
+cinephage_environment_variables_additional_variables: |
+  TRUSTED_PROXY_ADDRESSES=127.0.0.0/8,::1/128,192.0.2.10/32
+```
+
+Re-run the [installation](../../docs/installing.md) to apply the setting.
+Clients with private addresses, such as those on your LAN, still share one limit.
 
 ### Connecting to other services
 
