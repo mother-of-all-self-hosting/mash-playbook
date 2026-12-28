@@ -62,6 +62,7 @@ Below is an exhaustive list of the free and open-source software for self-hostin
 | [Cap Standalone](https://trycap.dev/guide/standalone/) | Backend of Cap, a POW Captcha | [Link](../components/cap/README.md) |
 | [Changedetection.io](https://github.com/dgtlmoon/changedetection.io) | Website change detection and restock monitoring service | [Link](../components/changedetection/README.md) |
 | [ChiefOnboarding](https://docs.chiefonboarding.com) | Employee onboarding platform | [Link](../components/chiefonboarding/README.md) |
+| [Cinephage](https://github.com/Cinephage/Cinephage) | Movies and TV shows managed in a single application | [Link](../components/cinephage/README.md) |
 | [Cinny](https://github.com/ajbura/cinny) | Web client for Matrix | [Link](../components/cinny/README.md) |
 | [CiviCRM](https://civicrm.org/) | Relationship management for advocacy and non-profit groups | [Link](../components/civicrm/README.md) |
 | [ClickHouse](https://clickhouse.com/) | Column-oriented database for real-time analytical reports | [Link](../components/clickhouse/README.md) |
