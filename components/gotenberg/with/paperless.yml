@@ -4,6 +4,11 @@
 
 ---
 
-# See: https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/refs/heads/main/docker/compose/docker-compose.sqlite-tika.yml
+# Keep email conversions from loading remote content such as tracking pixels.
 gotenberg_environment_variables_chromium_disable_javascript: true
-gotenberg_environment_variables_chromium_allow_list: "file:///tmp/.*"
+gotenberg_process_extra_arguments_auto: |
+  {{
+    ['--chromium-outbound-deny=all']
+    +
+    (['--api-port=' + (gotenberg_container_http_port | string)] if (gotenberg_container_http_port | int) != (gotenberg_container_http_port_upstream_default | int) else [])
+  }}

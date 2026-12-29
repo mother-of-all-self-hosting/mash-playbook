@@ -260,6 +260,8 @@ You can optionally have the instance connect to [Apache Tika Server](http://tika
 
 Apache Tika Server is available on the playbook. As it requires [Gotenberg](../gotenberg/README.md), enabling both of them configures the instance to connect to it. Refer to [this page](../tika/README.md) for details about how to install Apache Tika Server, and [this page](../gotenberg/README.md) about how to install Gotenberg, respectively.
 
+With Paperless-ngx enabled, the playbook disables JavaScript and blocks outbound requests in Gotenberg's Chromium to prevent email conversions from loading remote content such as tracking pixels. This also applies to other Chromium conversions on the same instance.
+
 ## Installation
 
 If you have decided to install the dedicated Valkey instance for Paperless-ngx, make sure to run the [installing](../../docs/installing.md) command for the supplementary host (`mash.example.com-paperless-deps`) first, before running it for the main host (`mash.example.com`).
