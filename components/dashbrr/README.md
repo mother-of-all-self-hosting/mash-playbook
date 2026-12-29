@@ -79,7 +79,9 @@ If only you can reach Dashbrr, you can follow the usual [installation](../../doc
 
 ## Usage
 
-With the configuration above, open `https://mash.example.com/dashbrr` and sign in.
+After running the command for installation, the Dashbrr instance becomes available at the URL specified with `dashbrr_hostname` and `dashbrr_path_prefix`. With the configuration above, the service is hosted at `https://mash.example.com/dashbrr`.
+
+To get started, open the URL with a web browser to log in to the instance.
 
 ### Adding services
 
