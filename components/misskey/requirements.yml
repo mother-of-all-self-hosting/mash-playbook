@@ -1,5 +1,5 @@
 ---
 
-- src: git+https://github.com/mother-of-all-self-hosting/ansible-role-misskey.git
-  version: v2026.6.0-10
+- src: git+https://progressiv.radicle.garden/z3n7PcMZ4fj8hBWiAkfyumJZMXXHg.git
+  version: v2026.6.0-11
   name: misskey
