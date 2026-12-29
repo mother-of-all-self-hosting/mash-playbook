@@ -40,7 +40,7 @@ This service requires the following other services:
 
 ## Configuration
 
-To enable this service, add the following configuration to your `vars.yml` file:
+To enable this service, add the following configuration to your `vars.yml` file and re-run the [installation](../../docs/installing.md) process:
 
 ```yaml
 ########################################################################
@@ -106,7 +106,12 @@ cinephage_environment_variables_trusted_proxy_addresses: 127.0.0.0/8,::1/128,192
 
 ## Usage
 
-Run the [installation](../../docs/installing.md), then open `https://cinephage.example.com` and create the administrator in the setup wizard. If you enabled temporary Basic Auth, remove the two Basic Auth settings from `vars.yml` after creating the administrator and run the installation again.
+After running the command for installation, the Cinephage instance becomes available at the URL specified with `cinephage_hostname`. With the configuration above, the service is hosted at `https://cinephage.example.com`.
+
+To get started, open the URL with a web browser to create an account.
+
+>[!NOTE]
+> If you have enabled temporary Basic Auth, you can remove the settings for it from `vars.yml`.
 
 ### Connecting to other services
 
