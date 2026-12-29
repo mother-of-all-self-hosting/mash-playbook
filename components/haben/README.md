@@ -63,9 +63,6 @@ haben_environment_variables_better_auth_secret: YOUR_SECRET_KEY_HERE
 haben_environment_variables_haben_encryption_key: YOUR_ENCRYPTION_KEY_HERE
 ```
 
->[!WARNING]
-> Keep a copy of both values in a safe place and do not change them later. The first one encrypts the data for two-factor authentication, and the second one the ELSTER certificate and stored API keys.
-
 See the role's documentation for details about configuring Haben per your preference (such as [Single Sign-On](https://github.com/bergruebe/ansible-role-haben/blob/master/docs/configuring-haben.md#configure-single-sign-on-optional) and [ELSTER](https://github.com/bergruebe/ansible-role-haben/blob/master/docs/configuring-haben.md#configure-elster-optional)).
 
 ### Exposing Haben via TSDProxy (optional)
