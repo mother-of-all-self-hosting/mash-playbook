@@ -65,7 +65,7 @@ Since there does not exist an authentication system on the web interface, the HT
 
 ## Usage
 
-After running the command for installation, the MailCrab instance becomes available at the hostname `mash-mailcrab`. Its web interface is hosted at `https://mailcrab.example.com`, with the configuration above.
+After running the command for installation, the MailCrab instance becomes available at the URL specified with `mailcrab_hostname` and `mailcrab_path_prefix`. With the configuration above, the service is hosted at `https://mash.example.com/mailcrab`.
 
 ### Configuring SMTP server settings
 
