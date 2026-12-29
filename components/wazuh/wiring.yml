@@ -17,6 +17,8 @@ wazuh_architecture: "{{ mash_playbook_architecture }}"
 # wazuh_uid and wazuh_gid are intentionally not set here — they are
 # hardcoded upstream due to container requirements and are non-configurable.
 
+wazuh_dashboard_cookie_password: "{{ (mash_playbook_generic_secret_key + ':wazuh.cookie') | hash('sha512') | to_uuid }}"
+
 wazuh_dashboard_container_additional_networks_auto: |
   {{
     ([mash_playbook_reverse_proxyable_services_additional_network] if mash_playbook_reverse_proxyable_services_additional_network else [])

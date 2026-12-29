@@ -60,3 +60,7 @@ For details about upgrading it, refer to the [upgrading MariaDB guide](https://g
 ## PostgreSQL major version upgrade
 
 Major version upgrades to the PostgreSQL database also need to be performed manually. Refer to the [upgrading PostgreSQL guide](https://github.com/mother-of-all-self-hosting/ansible-role-postgres/blob/main/docs/configuring-postgres.md#upgrading-postgresql) for details.
+
+## Wazuh major version upgrade
+
+Wazuh 5.x cannot use the data of 4.x, so moving to it requires a new installation. Refer to the [upgrading Wazuh guide](https://github.com/mother-of-all-self-hosting/ansible-role-wazuh/blob/main/docs/configuring-wazuh.md#upgrading-from-wazuh-4x) for details.
