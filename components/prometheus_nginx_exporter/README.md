@@ -67,10 +67,12 @@ prometheus_nginx_exporter_enabled: true
 The exporter reads the metrics of an Nginx server from its `stub_status` page. To set the page's URL, add the following configuration to your `vars.yml` file (adapt to your needs):
 
 ```yaml
-prometheus_nginx_exporter_nginx_scrape_uri: https://nginx.example.com/stub_status
+prometheus_nginx_exporter_nginx_scrape_uri: https://remote-nginx.example.com/stub_status
 ```
 
-The Nginx server needs to serve the page at that URL. Since anyone who can reach the page can read it by default, it is recommended to [allow access](https://nginx.org/en/docs/http/ngx_http_access_module.html) only from the exporter's server.
+The Nginx server needs to serve the page at that URL.
+For direct connections, use [Nginx access rules](https://nginx.org/en/docs/http/ngx_http_access_module.html) to allow only the exporter's server.
+If Nginx sees a reverse proxy's address as the client address, restrict access to the page at the proxy.
 
 #### Using the Nginx installed by the playbook
 
@@ -103,6 +105,9 @@ If Prometheus Nginx Exporter and Prometheus do not share a network (like Traefik
 prometheus_container_additional_networks_custom:
   - "{{ prometheus_nginx_exporter_container_network }}"
 ```
+
+Once Prometheus can reach the exporter, add a scrape job for `mash-prometheus-nginx-exporter:9113` using [the Prometheus role's scrape configuration instructions](https://github.com/mother-of-all-self-hosting/ansible-role-prometheus/blob/main/docs/configuring-prometheus.md#scraping-other-exporter-services).
+Adjust the target if you changed the service prefix or the exporter port.
 
 ### Expose metrics publicly
 
