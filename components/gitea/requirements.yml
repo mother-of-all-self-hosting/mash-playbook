@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/mother-of-all-self-hosting/ansible-role-gitea.git
-  version: v28.5.0-4
+  version: v29.0.0-0
   name: gitea
