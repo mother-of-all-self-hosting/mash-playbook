@@ -24,5 +24,5 @@ nginx_container_additional_networks_auto: |
 
 nginx_container_labels_traefik_enabled: "{{ mash_playbook_traefik_labels_enabled }}"
 nginx_container_labels_traefik_docker_network: "{{ mash_playbook_reverse_proxyable_services_additional_network }}"
-nginx_container_labels_traefik_compression_middleware_enabled: "{{ mash_playbook_reverse_proxy_traefik_middleware_compession_enabled }}"
-nginx_container_labels_traefik_compression_middleware_name: "{{ mash_playbook_reverse_proxy_traefik_middleware_compession_name if mash_playbook_reverse_proxy_traefik_middleware_compession_enabled else '' }}"
+nginx_container_labels_traefik_middleware_compression_enabled: "{{ mash_playbook_reverse_proxy_traefik_middleware_compession_enabled }}"
+nginx_container_labels_traefik_middleware_compression_name: "{{ mash_playbook_reverse_proxy_traefik_middleware_compession_name if mash_playbook_reverse_proxy_traefik_middleware_compession_enabled else '' }}"
