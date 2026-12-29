@@ -81,15 +81,18 @@ Replace the placeholder with an `htpasswd` entry. See the role's [first-account 
 
 Run the [installation](../../docs/installing.md), then open `https://cinephage.example.com` and create the administrator in the setup wizard. If you enabled temporary Basic Auth, remove the two Basic Auth settings from `vars.yml` after creating the administrator and run the installation again.
 
-### Keep login rate limits per client
+### Keeping login rate limits per client
 
-By default, Cinephage treats requests through Traefik as coming from one address, so all visitors share the same login rate limit. Set `TRUSTED_PROXY_ADDRESSES` to include Traefik's address on the shared container network. Once Traefik is running, look up its address on the server:
+By default, Cinephage treats requests through Traefik as coming from one address. You can set `TRUSTED_PROXY_ADDRESSES` to include Traefik's address on the shared container network in order to enable the rate limit per IP addresses by visitors.
+
+You can find its address by logging in to the server with SSH and running the command below:
 
 ```sh
 docker inspect --format '{{ (index .NetworkSettings.Networks "traefik").IPAddress }}' mash-traefik
 ```
 
-Adjust the names if you changed the network or the service prefix. Docker may assign a different address when Traefik restarts. Check it again then, update the setting and re-run the installation.
+>[!NOTE]
+> Docker may assign a different address when Traefik restarts. This case Check it again then, update the setting and re-run the installation.
 
 Add the following to `vars.yml`, or add the line to your existing `cinephage_environment_variables_additional_variables` value. Replace `192.0.2.10/32` with Traefik's address as a single-address CIDR. Keep the loopback entries because this setting replaces the defaults.
 
