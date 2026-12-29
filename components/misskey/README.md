@@ -26,9 +26,9 @@ Misskey is an ActivityPub federated microblogging platform. With Misskey, you ca
 
 See the project's [documentation](https://misskey-hub.net/en/docs/) to learn what Misskey does and why it might be useful to you.
 
-For details about configuring the [Ansible role for Misskey](https://github.com/mother-of-all-self-hosting/ansible-role-misskey), you can check them via:
+For details about configuring the [Ansible role for Misskey](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az3n7PcMZ4fj8hBWiAkfyumJZMXXHg), you can check them via:
 
-- 🌐 [the role's documentation](https://github.com/mother-of-all-self-hosting/ansible-role-misskey/blob/main/docs/configuring-misskey.md) online
+- 🌐 [the role's documentation](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az3n7PcMZ4fj8hBWiAkfyumJZMXXHg/tree/docs/configuring-misskey.md) online
 - 📁 `roles/galaxy/misskey/docs/configuring-misskey.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
 ## Dependencies
@@ -271,7 +271,7 @@ To get started, open the URL with a web browser, and follow the set up wizard.
 
 ## Troubleshooting
 
-Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-misskey/blob/main/docs/configuring-misskey.md#troubleshooting) on the role's documentation for details.
+Refer to [this section](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az3n7PcMZ4fj8hBWiAkfyumJZMXXHg/tree/docs/configuring-misskey.md#troubleshooting) on the role's documentation for details.
 
 ## Related services
 
