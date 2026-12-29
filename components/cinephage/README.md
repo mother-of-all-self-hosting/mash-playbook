@@ -85,10 +85,6 @@ cinephage_container_labels_traefik_middleware_basic_auth_users: YOUR_HTPASSWD_LI
 
 Replace the placeholder with an `htpasswd` entry. See the role's [first-account instructions](https://github.com/mother-of-all-self-hosting/ansible-role-cinephage/blob/main/docs/configuring-cinephage.md#create-the-first-account-promptly). Keep any direct container port or alternate route private until you have created the administrator.
 
-## Usage
-
-Run the [installation](../../docs/installing.md), then open `https://cinephage.example.com` and create the administrator in the setup wizard. If you enabled temporary Basic Auth, remove the two Basic Auth settings from `vars.yml` after creating the administrator and run the installation again.
-
 ### Keeping login rate limits per client
 
 By default, Cinephage treats requests through Traefik as coming from one address. You can set `cinephage_environment_variables_trusted_proxy_addresses` to include Traefik's address on the shared container network in order to enable the rate limit per IP addresses by visitors.
@@ -108,7 +104,9 @@ After checking the address, add the following configuration to your `vars.yml` f
 cinephage_environment_variables_trusted_proxy_addresses: 127.0.0.0/8,::1/128,192.0.2.10/32
 ```
 
-Re-run the [installation](../../docs/installing.md) to apply the setting. Clients with private addresses, such as those on your LAN, still share one limit.
+## Usage
+
+Run the [installation](../../docs/installing.md), then open `https://cinephage.example.com` and create the administrator in the setup wizard. If you enabled temporary Basic Auth, remove the two Basic Auth settings from `vars.yml` after creating the administrator and run the installation again.
 
 ### Connecting to other services
 
