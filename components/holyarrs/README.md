@@ -67,16 +67,13 @@ To give HolyArrs access to your media library and downloads, mount them into its
 
 ### Create the owner account at startup
 
-Anyone who can reach a fresh HolyArrs instance can create its owner account.
-If the hostname is public, configure HolyArrs to create the account at startup before you install it.
+Anyone who can reach a fresh HolyArrs instance can create its owner account. If the hostname is public, configure HolyArrs to create the account at startup before you install it.
 
 On a new server, the user who runs HolyArrs does not exist yet. Create it first by running `just run-tags setup-system-user`.
 
-On the server, create a file containing the owner password.
-Use at least eight characters, give ownership of the file to the user who runs HolyArrs (`mash` by default), and set its permissions to `0600`.
+On the server, create a file containing the owner password. Use at least eight characters, give ownership of the file to the user who runs HolyArrs (`mash` by default), and set its permissions to `0600`.
 
-Add the following to `vars.yml` and replace the example host path with the path to your password file.
-If you already set either variable, add these entries to its existing value.
+Add the following to `vars.yml` and replace the example host path with the path to your password file. If you already set either variable, add these entries to its existing value.
 
 ```yaml
 holyarrs_container_additional_volumes_custom:
@@ -90,16 +87,13 @@ holyarrs_environment_variables_additional_variables: |
   HOLYARRS_OWNER_PASSWORD_FILE=/run/secrets/holyarrs_owner
 ```
 
-See the [HolyArrs first-run documentation](https://docs.holyarrs.com/start/first-run/#start-without-the-wizard) for details.
-Then run the [installation](../../docs/installing.md).
+See the [HolyArrs first-run documentation](https://docs.holyarrs.com/start/first-run/#start-without-the-wizard) for details. Then run the [installation](../../docs/installing.md).
 
-HolyArrs reads the file only while there is no owner, but the container needs it to exist at every start.
-To delete it after the first start, remove these entries from `vars.yml` and re-run the installation first.
+HolyArrs reads the file only while there is no owner, but the container needs it to exist at every start. To delete it after the first start, remove these entries from `vars.yml` and re-run the installation first.
 
 ## Usage
 
-With the configuration above, open `https://mash.example.com/holyarrs` and sign in as the owner.
-If you skipped owner creation at startup on a private host, create the owner account in the browser.
+With the configuration above, open `https://mash.example.com/holyarrs` and sign in as the owner. If you skipped owner creation at startup on a private host, create the owner account in the browser.
 
 ### Connecting to other services
 

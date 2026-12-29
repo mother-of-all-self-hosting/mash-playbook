@@ -68,8 +68,7 @@ Dashbrr can use either Postgres or SQLite, and you need to choose one. Refer to 
 
 ### Create the first account
 
-Until Dashbrr has a user, anyone who can reach it can register and claim the instance.
-For a public deployment, create your account before starting Dashbrr.
+Until Dashbrr has a user, anyone who can reach it can register and claim the instance. For a public deployment, create your account before starting Dashbrr.
 
 1. Run `just run-tags install-all` to install Dashbrr and its dependencies without starting Dashbrr.
 2. On the server, follow the role's [first-account instructions](https://github.com/mother-of-all-self-hosting/ansible-role-dashbrr/blob/main/docs/configuring-dashbrr.md#create-the-first-account-promptly) to run the `user create` command.

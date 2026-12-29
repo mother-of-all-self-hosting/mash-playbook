@@ -68,46 +68,37 @@ To give Cinephage access to your media library and downloads, mount them into it
 
 ### Protect the first-run setup
 
-Cinephage lets anyone who can reach the setup wizard create the first administrator account.
-For a public hostname, enable temporary HTTP Basic authentication on the Traefik route before installing Cinephage:
+Cinephage lets anyone who can reach the setup wizard create the first administrator account. For a public hostname, enable temporary HTTP Basic authentication on the Traefik route before installing Cinephage:
 
 ```yaml
 cinephage_container_labels_traefik_middleware_basic_auth_enabled: true
 cinephage_container_labels_traefik_middleware_basic_auth_users: YOUR_HTPASSWD_LINE_HERE
 ```
 
-Replace the placeholder with an `htpasswd` entry. See the role's [first-account instructions](https://github.com/mother-of-all-self-hosting/ansible-role-cinephage/blob/main/docs/configuring-cinephage.md#create-the-first-account-promptly).
-Keep any direct container port or alternate route private until you have created the administrator.
+Replace the placeholder with an `htpasswd` entry. See the role's [first-account instructions](https://github.com/mother-of-all-self-hosting/ansible-role-cinephage/blob/main/docs/configuring-cinephage.md#create-the-first-account-promptly). Keep any direct container port or alternate route private until you have created the administrator.
 
 ## Usage
 
-Run the [installation](../../docs/installing.md), then open `https://cinephage.example.com` and create the administrator in the setup wizard.
-If you enabled temporary Basic Auth, remove the two Basic Auth settings from `vars.yml` after creating the administrator and run the installation again.
+Run the [installation](../../docs/installing.md), then open `https://cinephage.example.com` and create the administrator in the setup wizard. If you enabled temporary Basic Auth, remove the two Basic Auth settings from `vars.yml` after creating the administrator and run the installation again.
 
 ### Keep login rate limits per client
 
-By default, Cinephage treats requests through Traefik as coming from one address, so all visitors share the same login rate limit.
-Set `TRUSTED_PROXY_ADDRESSES` to include Traefik's address on the shared container network.
-Once Traefik is running, look up its address on the server:
+By default, Cinephage treats requests through Traefik as coming from one address, so all visitors share the same login rate limit. Set `TRUSTED_PROXY_ADDRESSES` to include Traefik's address on the shared container network. Once Traefik is running, look up its address on the server:
 
 ```sh
 docker inspect --format '{{ (index .NetworkSettings.Networks "traefik").IPAddress }}' mash-traefik
 ```
 
-Adjust the names if you changed the network or the service prefix.
-Docker may assign a different address when Traefik restarts. Check it again then, update the setting and re-run the installation.
+Adjust the names if you changed the network or the service prefix. Docker may assign a different address when Traefik restarts. Check it again then, update the setting and re-run the installation.
 
-Add the following to `vars.yml`, or add the line to your existing `cinephage_environment_variables_additional_variables` value.
-Replace `192.0.2.10/32` with Traefik's address as a single-address CIDR.
-Keep the loopback entries because this setting replaces the defaults.
+Add the following to `vars.yml`, or add the line to your existing `cinephage_environment_variables_additional_variables` value. Replace `192.0.2.10/32` with Traefik's address as a single-address CIDR. Keep the loopback entries because this setting replaces the defaults.
 
 ```yaml
 cinephage_environment_variables_additional_variables: |
   TRUSTED_PROXY_ADDRESSES=127.0.0.0/8,::1/128,192.0.2.10/32
 ```
 
-Re-run the [installation](../../docs/installing.md) to apply the setting.
-Clients with private addresses, such as those on your LAN, still share one limit.
+Re-run the [installation](../../docs/installing.md) to apply the setting. Clients with private addresses, such as those on your LAN, still share one limit.
 
 ### Connecting to other services
 
