@@ -93,7 +93,9 @@ HolyArrs reads the file only while there is no owner, but the container needs it
 
 ## Usage
 
-With the configuration above, open `https://mash.example.com/holyarrs` and sign in as the owner. If you skipped owner creation at startup on a private host, create the owner account in the browser.
+After running the command for installation, the HolyArrs instance becomes available at the URL specified with `holyarrs_hostname` and `holyarrs_path_prefix`. With the configuration above, the service is hosted at `https://mash.example.com/holyarrs`.
+
+To get started, open the URL with a web browser to log in to the instance.
 
 ### Connecting to other services
 
