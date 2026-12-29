@@ -1,0 +1,5 @@
+---
+
+- src: git+https://github.com/mother-of-all-self-hosting/ansible-role-prometheus-nginx-exporter.git
+  version: v1.5.4-0
+  name: prometheus_nginx_exporter

@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2026 spatterlight
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+description: An Nginx metric exporter for Prometheus
+docs:
+  name: Prometheus Nginx Exporter
+  url: https://github.com/nginx/nginx-prometheus-exporter
+  section: foss
+activation_prefix: prometheus_nginx_exporter_
+
+# Entries added to other components' lists, while those components are in use
+inject:
+  systemd_service_manager:
+    services:
+      - name: "{{ prometheus_nginx_exporter_identifier }}.service"
+        priority: 500
+        restart_necessary: "{{ prometheus_nginx_exporter_restart_necessary | bool }}"
+        groups: [mash, metrics, prometheus-nginx-exporter]
+        when: "{{ prometheus_nginx_exporter_enabled }}"

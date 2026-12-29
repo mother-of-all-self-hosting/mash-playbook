@@ -67,6 +67,7 @@ Refer to the role's documentation for details about configuring Prometheus per y
 - [Grafana Loki](../loki/README.md) — Log aggregation system that helps collect, store, and analyze logs in a scalable and efficient manner
 - [Prometheus Alertmanager](../prometheus_alertmanager/README.md) — Handle alerts sent by client applications such as the Prometheus server
 - [Prometheus Blackbox Exporter](../prometheus_blackbox_exporter/README.md) — Blackbox probing of HTTP/HTTPS/DNS/TCP/ICMP and gRPC endpoints
+- [Prometheus Nginx Exporter](../prometheus_nginx_exporter/README.md) — Nginx metric exporter for Prometheus
 - [Prometheus Node Exporter](../prometheus_node_exporter/README.md) — Exporter for machine metrics
 - [Prometheus Postgres Exporter](../prometheus_postgres_exporter/README.md) — PostgreSQL metric exporter for Prometheus
 - [Healthchecks](../healthchecks/README.md) — Cron job monitoring solution
