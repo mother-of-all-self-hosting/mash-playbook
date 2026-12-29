@@ -65,31 +65,9 @@ holyarrs_path_prefix: /holyarrs
 
 To give HolyArrs access to your media library and downloads, mount them into its container with `holyarrs_container_additional_volumes_custom`. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-holyarrs/blob/main/docs/configuring-holyarrs.md#mounting-additional-data-directories-optional) on the role's documentation for details.
 
-### Create the owner account at startup
+### Set administrator's account details
 
-Anyone who can reach a fresh HolyArrs instance can create its owner account. If the hostname is public, configure HolyArrs to create the account at startup before you install it.
-
-On a new server, the user who runs HolyArrs does not exist yet. Create it first by running `just run-tags setup-system-user`.
-
-On the server, create a file containing the owner password. Use at least eight characters, give ownership of the file to the user who runs HolyArrs (`mash` by default), and set its permissions to `0600`.
-
-Add the following to `vars.yml` and replace the example host path with the path to your password file. If you already set either variable, add these entries to its existing value.
-
-```yaml
-holyarrs_container_additional_volumes_custom:
-  - type: bind
-    src: /path/on/the/host/holyarrs-owner-password
-    dst: /run/secrets/holyarrs_owner
-    options: readonly
-
-holyarrs_environment_variables_additional_variables: |
-  HOLYARRS_OWNER_NAME=admin
-  HOLYARRS_OWNER_PASSWORD_FILE=/run/secrets/holyarrs_owner
-```
-
-See the [HolyArrs first-run documentation](https://docs.holyarrs.com/start/first-run/#start-without-the-wizard) for details. Then run the [installation](../../docs/installing.md).
-
-HolyArrs reads the file only while there is no owner, but the container needs it to exist at every start. To delete it after the first start, remove these entries from `vars.yml` and re-run the installation first.
+You also need to specify administrator's account details. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-holyarrs/blob/main/docs/configuring-holyarrs.md#set-administrators-account-details) on the role's documentation for details.
 
 ## Usage
 
