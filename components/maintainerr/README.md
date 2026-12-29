@@ -40,7 +40,7 @@ This service requires the following other services:
 
 ## Configuration
 
-To enable this service, add the following configuration to your `vars.yml` file:
+To enable this service, add the following configuration to your `vars.yml` file and re-run the [installation](../../docs/installing.md) process:
 
 ```yaml
 ########################################################################
@@ -51,7 +51,8 @@ To enable this service, add the following configuration to your `vars.yml` file:
 
 maintainerr_enabled: true
 
-maintainerr_hostname: maintainerr.example.com
+maintainerr_hostname: mash.example.com
+maintainerr_path_prefix: /maintainerr
 
 ########################################################################
 #                                                                      #
@@ -60,34 +61,30 @@ maintainerr_hostname: maintainerr.example.com
 ########################################################################
 ```
 
->[!NOTE]
-> The `maintainerr_path_prefix` variable can be adjusted to host under a subpath (e.g. `maintainerr_path_prefix: /maintainerr`). Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-maintainerr/blob/main/docs/configuring-maintainerr.md#set-the-hostname) on the role's documentation for what does not work under a subpath.
-
 ### Configuring HTTP Basic authentication
 
-Maintainerr's web interface has no built-in authentication, so the role enables HTTP Basic authentication through Traefik by default. With this default, set `maintainerr_container_labels_traefik_middleware_basic_auth_users` before running the [installation](../../docs/installing.md). Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-maintainerr/blob/main/docs/configuring-maintainerr.md#configuring-http-basic-authentication) on the role's documentation for details about how to set it up.
-
-### Connecting to Plex Media Server or Jellyfin
-
-If [Plex Media Server](../plex/README.md) or [Jellyfin](../jellyfin/README.md) is enabled as well, the playbook wires Maintainerr to it automatically: Maintainerr joins its container network, and starting Maintainerr starts it too.
+Since there does not exist an authentication system on the web interface, the HTTP Basic authentication on Traefik is enabled for the web interface by default, considering the nature of the service. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-maintainerr/blob/main/docs/configuring-maintainerr.md#configuring-http-basic-authentication) on the role's documentation for details about how to set it up.
 
 ## Usage
 
-After running the command for installation, the Maintainerr instance becomes available at the URL specified with `maintainerr_hostname`. With the configuration above, the service is hosted at `https://maintainerr.example.com`.
+After running the command for installation, the Maintainerr instance becomes available at the URL specified with `maintainerr_hostname` and `maintainerr_path_prefix`. With the configuration above, the service is hosted at `https://mash.example.com/maintainerr`.
 
-To get started, open the URL with a web browser and connect Maintainerr to your media server. To connect the Plex Media Server installed by the playbook, use the hostname `mash-plex` and the port `32400`. To connect Jellyfin, use `http://mash-jellyfin:8096`.
+To get started, open the URL with a web browser and connect Maintainerr to your media server.
 
-Maintainerr shares the container network of Traefik with the [Seerr](../seerr/README.md), [Sonarr](../sonarr/README.md), [Radarr](../radarr/README.md) and [Tautulli](../tautulli/README.md) instances installed by the playbook, so it can reach them by container name: `http://mash-seerr:5055`, `http://mash-sonarr:8989`, `http://mash-radarr:7878` and `http://mash-tautulli:8181`. If a path prefix is set for Sonarr, Radarr or Tautulli, append it to its URL. Seerr is reached without its path prefix, as Traefik removes it before passing requests on.
+Maintainerr shares the container network of Traefik with a various services which can be installed with the playbook. It can reach them with the container name as below:
+
+| Service | URL |
+| -------- | --- |
+| [Jellyfin](../jellyfin/README.md) | `http://mash-jellyfin:8096` |
+| [Plex Media Server](../plex/README.md) | `http://mash-plex:7878` |
+| [Radarr](../radarr/README.md) | `http://mash-radarr:7878` |
+| [Seerr](../seerr/README.md) | `http://mash-seerr:5055` |
+| [Sonarr](../sonarr/README.md) | `http://mash-sonarr:8989` |
+| [Tautulli](../tautulli/README.md) | `http://mash-tautulli:8181` |
+
+>[!NOTE]
+> If a path prefix is set for Sonarr, Radarr or Tautulli, append it to its URL. Seerr is reached without its path prefix, as Traefik removes it before passing requests on.
 
 ## Troubleshooting
 
 Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-maintainerr/blob/main/docs/configuring-maintainerr.md#troubleshooting) on the role's documentation for details.
-
-## Related services
-
-- [Jellyfin](../jellyfin/README.md)
-- [Plex Media Server](../plex/README.md)
-- [Radarr](../radarr/README.md)
-- [Seerr](../seerr/README.md)
-- [Sonarr](../sonarr/README.md)
-- [Tautulli](../tautulli/README.md)
