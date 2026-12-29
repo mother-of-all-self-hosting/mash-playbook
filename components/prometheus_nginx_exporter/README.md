@@ -70,9 +70,7 @@ The exporter reads the metrics of an Nginx server from its `stub_status` page. T
 prometheus_nginx_exporter_nginx_scrape_uri: https://remote-nginx.example.com/stub_status
 ```
 
-The Nginx server needs to serve the page at that URL.
-For direct connections, use [Nginx access rules](https://nginx.org/en/docs/http/ngx_http_access_module.html) to allow only the exporter's server.
-If Nginx sees a reverse proxy's address as the client address, restrict access to the page at the proxy.
+The Nginx server needs to serve the page at that URL. For direct connections, you have to set [Nginx access rules](https://nginx.org/en/docs/http/ngx_http_access_module.html) to allow only the exporter's server. If Nginx sees a reverse proxy's address as the client address, restrict access to the page at the proxy.
 
 #### Using the Nginx installed by the playbook
 
@@ -106,8 +104,7 @@ prometheus_container_additional_networks_custom:
   - "{{ prometheus_nginx_exporter_container_network }}"
 ```
 
-Once Prometheus can reach the exporter, add a scrape job for `mash-prometheus-nginx-exporter:9113` using [the Prometheus role's scrape configuration instructions](https://github.com/mother-of-all-self-hosting/ansible-role-prometheus/blob/main/docs/configuring-prometheus.md#scraping-other-exporter-services).
-Adjust the target if you changed the service prefix or the exporter port.
+Once Prometheus can reach the exporter, add a scrape job for `mash-prometheus-nginx-exporter:9113` following [the Prometheus role's scrape configuration instructions](https://github.com/mother-of-all-self-hosting/ansible-role-prometheus/blob/main/docs/configuring-prometheus.md#scraping-other-exporter-services). Adjust the target if you changed the service prefix or the exporter port.
 
 ### Expose metrics publicly
 
