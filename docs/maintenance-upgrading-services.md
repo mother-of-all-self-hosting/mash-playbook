@@ -39,7 +39,7 @@ If you don't have either `just` tool, generate `setup.yml`, `requirements.yml` a
 
 ### Re-run the playbook setup
 
-After updating the Ansible roles, then re-run the [playbook setup](installing.md#2-maintaining-your-setup-in-the-future) and restart all services:
+After updating the Ansible roles, then re-run the [playbook setup](installing.md#things-to-do-next) and restart all services:
 
 ```sh
 just install-all
