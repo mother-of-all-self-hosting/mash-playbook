@@ -3,7 +3,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     agru-src = {
-      url = "github:etkecc/agru/v0.3.0";
+      url = "github:etkecc/agru/v0.4.1";
       flake = false;
     };
   };
@@ -22,11 +22,10 @@
         };
         agru = pkgs.buildGo126Module rec {
           pname = "agru";
-          version = "0.3.0";
+          version = "0.4.1";
           src = agru-src;
           vendorHash = null;
-          # A source build carries no version stamp, so `agru -v` would print nothing,
-          # and `just update -u` refuses agru versions it cannot confirm to be 0.3.0 or newer
+          # Ensure version reporting is correct
           postPatch = ''
             substituteInPlace cmd/agru/main.go \
               --replace-fail 'kit.Version("", "")' 'kit.Version("", "", "v${version}")'
