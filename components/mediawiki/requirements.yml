@@ -1,5 +1,5 @@
 ---
 
-- src: git+https://github.com/mother-of-all-self-hosting/ansible-role-mediawiki.git
-  version: v1.46.2-11
+- src: git+https://progressiv.radicle.garden/z2Nhr39xjComw2qK5yLWBW8J8Uwjn.git
+  version: v1.47.2-0
   name: mediawiki

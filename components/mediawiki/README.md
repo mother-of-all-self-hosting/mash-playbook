@@ -26,9 +26,9 @@ MediaWiki is a popular free and open-source wiki software.
 
 See the project's [documentation](https://www.mediawiki.org/wiki/MediaWiki) to learn what MediaWiki does and why it might be useful to you.
 
-For details about configuring the [Ansible role for MediaWiki](https://github.com/mother-of-all-self-hosting/ansible-role-mediawiki), you can check them via:
+For details about configuring the [Ansible role for MediaWiki](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2Nhr39xjComw2qK5yLWBW8J8Uwjn), you can check them via:
 
-- 🌐 [the role's documentation](https://github.com/mother-of-all-self-hosting/ansible-role-mediawiki/blob/main/docs/configuring-mediawiki.md) online
+- 🌐 [the role's documentation](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2Nhr39xjComw2qK5yLWBW8J8Uwjn/tree/docs/configuring-mediawiki.md) online
 - 📁 `roles/galaxy/mediawiki/docs/configuring-mediawiki.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
 ## Dependencies
@@ -73,7 +73,7 @@ mediawiki_config_sitename: YOUR_WIKI_NAME_HERE
 
 ### Select database to use
 
-MediaWiki can use a MySQL compatible database, Postgres, or SQLite, and you need to choose one. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-mediawiki/blob/main/docs/configuring-mediawiki.md#specify-database) on the role's documentation for details.
+MediaWiki can use a MySQL compatible database, Postgres, or SQLite, and you need to choose one. Refer to [this section](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2Nhr39xjComw2qK5yLWBW8J8Uwjn/tree/docs/configuring-mediawiki.md#specify-database) on the role's documentation for details.
 
 >[!NOTE]
 > It is [not recommended](https://www.mediawiki.org/wiki/Compatibility#Database) to use Postgres, as [this page](https://www.mediawiki.org/wiki/Postgres) on the manual describes that the Postgres support is "second-class" and you may run into some bugs.
@@ -236,7 +236,7 @@ After replacing strings with your values, running the installation command will 
 
 ### Set wiki's logos (recommended)
 
-The default installation sets the placeholder icons for your wiki. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-mediawiki/blob/main/docs/configuring-mediawiki.md#set-wikis-logos-recommended) on the role's documentation about how to replace them with yours.
+The default installation sets the placeholder icons for your wiki. Refer to [this section](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2Nhr39xjComw2qK5yLWBW8J8Uwjn/tree/docs/configuring-mediawiki.md#set-wikis-logos-recommended) on the role's documentation about how to replace them with yours.
 
 ### Configuring the mailer (optional)
 
@@ -249,7 +249,7 @@ To actually have the service use (and get messages sent through the exim-relay s
 
 ## Installation
 
-Because installing a MediaWiki instance requires to invoke [`run.php install`](https://www.mediawiki.org/wiki/Manual:Install.php) and load the generated `LocalSettings.php` file on the container, installation process consists of multiple steps. **Running the [installing](../../docs/installing.md) command solely does not start up the MediaWiki instance.** Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-mediawiki/blob/main/docs/configuring-mediawiki.md#installing) for the instruction.
+Because installing a MediaWiki instance requires to invoke [`run.php install`](https://www.mediawiki.org/wiki/Manual:Install.php) and load the generated `LocalSettings.php` file on the container, installation process consists of multiple steps. **Running the [installing](../../docs/installing.md) command solely does not start up the MediaWiki instance.** Refer to [this section](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2Nhr39xjComw2qK5yLWBW8J8Uwjn/tree/docs/configuring-mediawiki.md#installing) for the instruction.
 
 ## Usage
 
@@ -259,11 +259,11 @@ To get started, open the URL with a web browser to log in to the instance. **Not
 
 ## Maintenance
 
-Some specific operations such as updating MediaWiki's configurations on [`LocalSettings.php`](https://www.mediawiki.org/wiki/Manual:LocalSettings.php) and upgrading the MediaWiki instance requires invoking specific commands with [`run.php`](https://www.mediawiki.org/wiki/Manual:Run.php) inside the container, which can be executed by running the playbook with special tags. Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-mediawiki/blob/main/docs/configuring-mediawiki.md#maintenance) for details.
+Some specific operations such as updating MediaWiki's configurations on [`LocalSettings.php`](https://www.mediawiki.org/wiki/Manual:LocalSettings.php) and upgrading the MediaWiki instance requires invoking specific commands with [`run.php`](https://www.mediawiki.org/wiki/Manual:Run.php) inside the container, which can be executed by running the playbook with special tags. Refer to [this section](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2Nhr39xjComw2qK5yLWBW8J8Uwjn/tree/docs/configuring-mediawiki.md#maintenance) for details.
 
 ## Troubleshooting
 
-Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-mediawiki/blob/main/docs/configuring-mediawiki.md#troubleshooting) on the role's documentation for details.
+Refer to [this section](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2Nhr39xjComw2qK5yLWBW8J8Uwjn/tree/docs/configuring-mediawiki.md#troubleshooting) on the role's documentation for details.
 
 ## Related services
 
