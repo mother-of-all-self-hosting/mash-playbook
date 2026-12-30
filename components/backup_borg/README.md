@@ -19,6 +19,21 @@ For details about configuring the [Ansible role for BorgBackup](https://github.c
 - 🌐 [the role's documentation](https://github.com/mother-of-all-self-hosting/ansible-role-backup_borg/blob/main/docs/configuring-backup-borg.md) online
 - 📁 `roles/galaxy/backup_borg/docs/configuring-backup-borg.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
+## Restoring files and directories
+
+The borgmatic container mounts the host `backup_borg_restore_path` directory at `/restore`. In a default MASH installation, this is `/mash/borg-backup/restored`. The backed-up `/mash` tree is mounted read-only in the container, so extract files to `/restore` rather than to their original paths.
+
+List the available archives and extract the desired archive to `/restore` using the role's `borgmatic` wrapper (`backup_borg_bin_path` defaults to the `bin` directory under `backup_borg_base_path`):
+
+```sh
+/mash/borg-backup/bin/borgmatic repo-list
+/mash/borg-backup/bin/borgmatic extract --archive ARCHIVE_NAME --destination /restore
+```
+
+Use `latest` instead of `ARCHIVE_NAME` to extract the latest archive, or pass one or more `--path` values to extract only selected files. On older borgmatic versions without the `repo-list` action, use `list` instead. Extracted files appear under `/mash/borg-backup/restored` on the host, usually with their archived directory hierarchy preserved. Inspect them before copying anything back to its live location. See the upstream [borgmatic extraction guide](https://torsion.org/borgmatic/how-to/extract-a-backup/) for repository selection and additional extraction options.
+
+Database dumps require the appropriate database restore procedure rather than a file-only extraction. The next section describes restoring MariaDB archives made by the MySQL hook.
+
 ## Restoring MariaDB from archives made with the MySQL hook
 
 MASH backs up its managed MariaDB databases with Borgmatic's `mariadb_databases` hook. For older archives made with `mysql_databases`, Borgmatic looks up the dump under that hook. [Borgmatic 1.8.2 release notes](https://projects.torsion.org/borgmatic-collective/borgmatic/releases/tag/1.8.2)
