@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://progressiv.radicle.garden/z2vTmc3fLqxvpuT9EoZvkErWNZM1K.git
-  version: v3.2.0-1
+  version: v3.6.0-0
   name: pocket_id
