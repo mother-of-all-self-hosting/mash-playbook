@@ -1,5 +1,5 @@
 ---
 
-- src: git+https://github.com/mother-of-all-self-hosting/ansible-role-docmost.git
-  version: v0.99.0-0
+- src: git+https://progressiv.radicle.garden/z2zXTnYeB1xo9rGKgyMKLvQhu4exY.git
+  version: v0.99.0-1
   name: docmost

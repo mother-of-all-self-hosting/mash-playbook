@@ -26,9 +26,9 @@ Docmost is a free and open-source collaborative wiki and documentation software,
 
 See the project's [documentation](https://docmost.com/docs/) to learn what Docmost does and why it might be useful to you.
 
-For details about configuring the [Ansible role for Docmost](https://github.com/mother-of-all-self-hosting/ansible-role-docmost), you can check them via:
+For details about configuring the [Ansible role for Docmost](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2zXTnYeB1xo9rGKgyMKLvQhu4exY), you can check them via:
 
-- 🌐 [the role's documentation](https://github.com/mother-of-all-self-hosting/ansible-role-docmost/blob/main/docs/configuring-docmost.md) online
+- 🌐 [the role's documentation](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2zXTnYeB1xo9rGKgyMKLvQhu4exY/tree/docs/configuring-docmost.md) online
 - 📁 `roles/galaxy/docmost/docs/configuring-docmost.md` locally, if you have [fetched the Ansible roles](../../docs/installing.md)
 
 >[!NOTE]
@@ -73,7 +73,7 @@ docmost_hostname: docmost.example.com
 
 The service provides these storage backend options: local filesystem (default) and Amazon S3 compatible object storage.
 
-Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-docmost/blob/main/docs/configuring-docmost.md#configure-a-storage-backend) on the role's documentation for details about how to set up Amazon S3 compatible object storage for Docmost.
+Refer to [this section](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2zXTnYeB1xo9rGKgyMKLvQhu4exY/tree/docs/configuring-docmost.md#configure-a-storage-backend) on the role's documentation for details about how to set up Amazon S3 compatible object storage for Docmost.
 
 ### Configuring the mailer (optional)
 
@@ -86,7 +86,7 @@ To actually have the service use (and get messages sent through the exim-relay s
 >[!WARNING]
 > Without setting an authentication method such as DKIM, SPF, and DMARC for your hostname, emails are most likely to be quarantined as spam at recipient's mail servers. The worst scenario is that your server's IP address or hostname will be included in the spam list such as the one managed by [Spamhaus](https://www.spamhaus.org/), depending on the reputation. As the exim-relay service supports DKIM signing, refer to [the role's documentation](https://github.com/mother-of-all-self-hosting/ansible-role-exim-relay/blob/main/docs/configuring-exim-relay.md#enable-dkim-support-optional) for details about how to set it up.
 
-If you will use another SMTP server or Postmark, refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-docmost/blob/main/docs/configuring-docmost.md#configure-the-mailer) on the role's documentation for details about configuring the mailer.
+If you will use another SMTP server or Postmark, refer to [this section](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2zXTnYeB1xo9rGKgyMKLvQhu4exY/tree/docs/configuring-docmost.md#configure-the-mailer) on the role's documentation for details about configuring the mailer.
 
 If you do not want to enable a mailer for Docmost altogether, add the following configuration to your `vars.yml` file:
 
@@ -286,7 +286,7 @@ To get started, open the URL with a web browser, and create a first workspace by
 
 ## Troubleshooting
 
-Refer to [this section](https://github.com/mother-of-all-self-hosting/ansible-role-docmost/blob/main/docs/configuring-docmost.md#troubleshooting) on the role's documentation for details.
+Refer to [this section](https://radicle.network/nodes/progressiv.radicle.garden/rad%3Az2zXTnYeB1xo9rGKgyMKLvQhu4exY/tree/docs/configuring-docmost.md#troubleshooting) on the role's documentation for details.
 
 ## Related services
 
