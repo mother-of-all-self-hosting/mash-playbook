@@ -55,6 +55,8 @@ If your SSH key is protected by a passphrase, load it into an [ssh-agent](https:
 
 Alternatively, you can run Ansible inside a Docker container (powered by the [ghcr.io/devture/ansible](https://github.com/devture/docker-ansible/pkgs/container/ansible) Docker image).
 
+**The computer running the container must support `linux/amd64` or `linux/arm64`.** Starting with `15.1.0-r0-5`, the image no longer includes `linux/arm/v7`. To manage an arm32 server, [run the container on another computer](#running-ansible-in-a-container-on-another-computer-not-the-server) over SSH or [install Ansible directly](#upgrading-ansible).
+
 This ensures that:
 
 - you're using a very recent Ansible version, which is less likely to be incompatible with the playbook
