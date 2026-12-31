@@ -87,6 +87,13 @@
     "automerge": true,
     "automergeType": "branch"
   },
+  "nix": {
+    "enabled": true,
+    "lockFileMaintenance": {
+      "enabled": true,
+      "schedule": ["* * * * 1"]
+    }
+  },
   "pre-commit": {
     "enabled": true,
     "automerge": true,

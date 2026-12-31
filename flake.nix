@@ -2,17 +2,12 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
-    agru-src = {
-      url = "github:etkecc/agru/v0.4.1";
-      flake = false;
-    };
   };
   outputs =
     {
       self,
       nixpkgs,
       flake-utils,
-      agru-src,
     }:
     flake-utils.lib.eachDefaultSystem (
       system:
@@ -20,17 +15,13 @@
         pkgs = import nixpkgs {
           inherit system;
         };
-        agru = pkgs.buildGo126Module rec {
-          pname = "agru";
-          version = "0.4.1";
-          src = agru-src;
-          vendorHash = null;
-          # Ensure version reporting is correct
-          postPatch = ''
+        agru = pkgs.agru.overrideAttrs (finalAttrs: previousAttrs: {
+          # The nixpkgs build has no version stamp, and `just update -u` checks `agru -v`.
+          postPatch = (previousAttrs.postPatch or "") + ''
             substituteInPlace cmd/agru/main.go \
-              --replace-fail 'kit.Version("", "")' 'kit.Version("", "", "v${version}")'
+              --replace-fail 'kit.Version("", "")' 'kit.Version("", "", "v${finalAttrs.version}")'
           '';
-        };
+        });
       in
       with pkgs;
       {

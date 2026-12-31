@@ -1,22 +1,5 @@
 {
   "nodes": {
-    "agru-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797852747,
-        "narHash": "sha256-WIEw4d1WnH8XNfNhSktEJsZ8DcQoK9yhzTwEoXK6qPI=",
-        "owner": "etkecc",
-        "repo": "agru",
-        "rev": "2a1d73966e5c35de3d10d532028c13cbeca7560c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "etkecc",
-        "ref": "v0.4.1",
-        "repo": "agru",
-        "type": "github"
-      }
-    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -53,7 +36,6 @@
     },
     "root": {
       "inputs": {
-        "agru-src": "agru-src",
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs"
       }

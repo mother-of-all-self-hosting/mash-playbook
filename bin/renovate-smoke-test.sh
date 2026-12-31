@@ -52,7 +52,7 @@ if ! jq --slurp --exit-status '
     and any(.[];
         .msg == "Dependency extraction complete"
         and (.stats.managers as $managers
-            | all(["ansible-galaxy", "github-actions", "mise", "pre-commit", "regex"][];
+            | all(["ansible-galaxy", "github-actions", "mise", "nix", "pre-commit", "regex"][];
                 $managers[.].depCount > 0))
     )
     and any(.[];
