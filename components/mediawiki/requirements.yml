@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://progressiv.radicle.garden/z2Nhr39xjComw2qK5yLWBW8J8Uwjn.git
-  version: v1.47.2-0
+  version: v1.47.2-1
   name: mediawiki
