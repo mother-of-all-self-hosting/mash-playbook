@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/bergruebe/ansible-role-haben.git
-  version: v0.19.1-0
+  version: v0.20.0-0
   name: haben
